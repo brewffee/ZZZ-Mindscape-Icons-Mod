@@ -17,8 +17,7 @@ AGENTS: list[str] = []
 # specified in the AGENTS list
 FILTER_EXCLUDE: bool = True
 
-
-
+# todo write description
 DATA_FILE: str = "agents_new.json"
 
 # Each variant uses a source directory named after the variant:
@@ -50,7 +49,7 @@ RESOURCE_TYPES: list[str] = ["select", "tab", "round"]
 # variants, this field can also be left blank.
 VARIANT_KEYBIND: str = "ctrl space"
 
-# write description
+# todo write description
 EXTRA_VARIANT_KEYBIND: str = "ctrl shift space"
 
 # todo: should probably make this optional

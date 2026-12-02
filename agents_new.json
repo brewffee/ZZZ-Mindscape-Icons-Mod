@@ -46,6 +46,12 @@
           "tab": { "offset": [0, 40], "scale": 0.7, "rotation": 0 },
           "select": { "offset": [0, 0], "scale": 0.7, "rotation": 0 },
           "round": { "offset": [0, 70], "scale": 0.6, "rotation": 0 }
+        },
+        "Extra": {
+          "extra": true,
+          "tab": { "offset": [0, 40], "scale": 0.7, "rotation": 0 },
+          "select": { "offset": [0, 0], "scale": 0.7, "rotation": 0 },
+          "round": { "offset": [0, 70], "scale": 0.6, "rotation": 0 }
         }
       }
     }

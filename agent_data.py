@@ -70,7 +70,7 @@ def validate_agent(agent: str, agent_info: dict) -> tuple[list[dict], int]:
         if skin not in skin_data:
             print(
                 f"[{agent}/{skin}] Found a skin configuration without any "
-                f"associated data! Make sure '{skin}' exists under"
+                f"associated data! Make sure '{skin}' exists under "
                 f"'{agent}.data', or remove the configuration altogether."
             )
             invalid_entries += 1
@@ -93,7 +93,6 @@ def validate_skin(agent: str, skin: str, index: int, resources: dict, skin_confi
         )
         return [], 1
 
-
     skin_valid = True
 
     # hash type validation
@@ -107,8 +106,37 @@ def validate_skin(agent: str, skin: str, index: int, resources: dict, skin_confi
 
     entries = []
     invalid_entries = 0
+    extra_variants = []
+    has_valid_base_variant = False
 
-    for variant, variant_config in skin_config.items():
+    for [variant, variant_config] in skin_config.items():
+        if variant_config.get("extra", False):
+            extra_variants.append((variant, variant_config))
+            continue
+
+        entry = validate_variant(
+            agent, skin, index, variant, variant_config, resources, skin_valid
+        )
+
+        if entry is None:
+            invalid_entries += 1
+        else:
+            entries.append(entry)
+            has_valid_base_variant = True
+
+    if not has_valid_base_variant:
+        if extra_variants:
+            print(
+                f"[{agent}/{skin}] No valid base variants found! Cannot "
+                "generate extra variants. Please fix any issues with base "
+                "variants before adding an extra variant."
+            )
+
+        invalid_entries += len(extra_variants)
+        return (entries, invalid_entries)
+
+    # code duping but this is easier to do im(humble)o
+    for [variant, variant_config] in extra_variants:
         entry = validate_variant(
             agent, skin, index, variant, variant_config, resources, skin_valid
         )

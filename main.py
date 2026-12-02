@@ -6,6 +6,7 @@ import ini
 import masks
 import agent_data
 import config
+import textures
 import validate
 
 # --------------------------------------------------------------
@@ -26,16 +27,13 @@ masks.generate()
 agents_to_process = agent_data.collect()
 
 # Generate mindscape textures
-# textures.generate(agents_to_process, config.EXPORT_DIR)
+textures.generate(agents_to_process, config.EXPORT_DIR)
 
 #validate.post_check(agents_to_process)
 
 # test
 print(
-    ini.create_header()
-    + ini.create_constants(agents_to_process)
-    + ini.create_override(agents_to_process)
-    + ini.create_footer()
+    ini.create_ini(agents_to_process)
 )
 
 pprint.pp(agents_to_process)

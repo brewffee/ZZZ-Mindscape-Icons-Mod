@@ -1,6 +1,6 @@
 from textwrap import dedent
 
-from config import AUTHOR, CONTACT, MOD_NAME, MOD_VERSION, REPO_URL, SOURCE_DIR, \
+from config import AUTHOR, CONTACT, MOD_NAME, MOD_VERSION, REPO_URL, \
     RESOURCE_TYPES, SKIN_KEYBINDS, VARIANT_KEYBIND, VARIANTS, \
     EXTRA_VARIANT_KEYBIND
 
@@ -149,7 +149,8 @@ def create_override(entries: list[dict]) -> str:
 
     overrides = dedent(f"""\
     
-        ; Overrides {'-' * (60 - 9)}""")
+        ; Overrides {'-' * (60 - 9)}
+    """)
 
     for [(agent, skin), skin_data] in agent_skins.items():
         skin_index = skin_data["index"]
@@ -157,7 +158,7 @@ def create_override(entries: list[dict]) -> str:
 
         skin_suffix = "" if skin_index == 0 else skin
 
-        overrides += f"\n\n; {agent}{skin_suffix} " + "-" * (60 - len(agent)) + "\n"
+        overrides += f"\n; {agent}{skin_suffix} " + "-" * (60 - len(agent)) + "\n"
 
         for resource_type in RESOURCE_TYPES:
             resource = resource_type.lower()
@@ -271,3 +272,12 @@ def create_footer() -> str:
         {";" if repo_line else ""}
         {repo_line}
     """)
+
+
+def create_ini(entries: list[dict]) -> str:
+    return (
+        create_header() +
+        create_constants(entries) +
+        create_override(entries) +
+        create_footer()
+    )

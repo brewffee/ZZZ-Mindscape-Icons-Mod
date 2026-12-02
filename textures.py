@@ -2,21 +2,38 @@ import struct
 import os
 
 from pathlib import Path
-from typing import Tuple, Union
+from typing import Optional
 from PIL import Image, PngImagePlugin
 
-from config import FALLBACK_MODE
+from config import RESOURCE_TYPES
 
+# todo: this is hard as fuck to read whopse let's fix that later tho
+# --------------------------------------------------------------
+
+RESOURCE_INFO = {
+    "select": {
+        "size": (512, 500),
+        "final_size": None, # select doesn't rescale
+    },
+    "tab": {
+        "size": (358, 128),
+        "final_size": (150, 54),
+    },
+    "round": {
+        "size": (284, 284),
+        "final_size": (150, 150),
+    }
+}
 
 def apply_mask(
-        size: Tuple[int, int],
-        mask_path: Union[str, Path],
-        image_path: Union[str, Path],
-        output_path: Union[str, Path],
-        image_offset: Tuple[int, int] = (1, 1),
+        size: tuple[int, int],
+        mask_path: str | Path,
+        image_path: str | Path,
+        output_path: str | Path,
+        image_offset: tuple[int, int] = (1, 1),
         image_scale: float = 1.0,
         image_rotation: float = 0.0,
-        final_size: Tuple[int, int] = None,
+        final_size: Optional[tuple[int, int]] = None,
 ) -> None:
     mask = Image.open(mask_path).convert("RGBA")
     image = Image.open(image_path).convert("RGBA")
@@ -35,8 +52,8 @@ def apply_mask(
     for x in range(mask.width):
         for y in range(mask.height):
             _, _, _, mask_alpha = mask.getpixel((x, y))
-
             src_x, src_y = x - img_x, y - img_y
+
             if 0 <= src_x < image.width and 0 <= src_y < image.height:
                 r, g, b, img_alpha = image.getpixel((src_x, src_y))
                 combined_alpha = int(mask_alpha * img_alpha / 255)
@@ -44,12 +61,12 @@ def apply_mask(
             else:
                 masked_result.putpixel((x, y), (0, 0, 0, 0))
 
-    result = Image.new('RGBA', (size[0], size[1]), (0, 0, 0, 0))
-
+    result = Image.new('RGBA', size, (0, 0, 0, 0))
     position = (
         (size[0] - mask.width) // 2,
         (size[1] - mask.height) // 2
     )
+
     result.alpha_composite(masked_result, position)
 
     png_info = PngImagePlugin.PngInfo()
@@ -59,129 +76,59 @@ def apply_mask(
     if final_size is not None:
         result = result.resize(final_size, Image.Resampling.LANCZOS)
 
-    if not os.path.exists(os.path.dirname(output_path)):
-        os.makedirs(os.path.dirname(output_path))
+    output_path = Path(output_path)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    result.save(output_path, pnginfo=png_info, dpi=(72, 72))
 
-    result.save(
-        output_path,
-        pnginfo=png_info,
-        dpi=(72, 72),
-    )
     print(f"Masked image saved as {output_path}")
+    print("")
 
 
-def gen_select(
-        source_dir: str,
-        fallback_dir: str,
-        dest: str,
-        agent: str,
-        skin_idx: int,
-        offset: Tuple[int, int] = (0, 0),
-        scale: float = 1.0,
-        rotation: float = 0.0
-) -> None:
-    skin_str: str = ""
-    if skin_idx > 0:
-        skin_str = "Skin" + (str(skin_idx) if skin_idx > 1 else "")
+def generate(entries: list[dict], dest: str) -> None:
+    print("Generating textures...")
+    print("")
 
-    if source_dir != "sources":
-        skin_str += os.path.basename(source_dir)
+    for entry in entries:
+        agent = entry["agent"]
+        skin = entry["skin"]
+        index = entry["index"]
+        variant = entry["variant"]
+        source = entry["source"]
+        config = entry["config"]
 
-    print(f"Creating selector for {agent} {skin_str} ({offset}, {scale}, {rotation})")
-    if not os.path.isfile(f"{source_dir}/{agent}{skin_str}.png"):
-        image = f"{source_dir}/{agent}.png"
-    else:
-        image = f"{source_dir}/{agent}{skin_str}.png"
+        skin_suffix = "" if index == 0 else skin
+        filename = f"{agent}{skin_suffix}{variant}"
 
-    if not os.path.isfile(image):
-        print(f"Source file {image} not found! Skipping...")
-        return
+        for resource_type in RESOURCE_TYPES:
+            # not recommended but someone could totally do this if they wanted
+            if resource_type not in config:
+                continue
 
-    apply_mask(
-        size=(512, 500),
-        mask_path="masks/selector.png",
-        image_path=image,
-        output_path=f"{dest}/select/{agent}{skin_str}.png",
-        image_offset=offset,
-        image_scale=scale,
-        image_rotation=rotation
-    )
+            info = RESOURCE_INFO[resource_type]
+            settings = config[resource_type]
+            offset = settings.get("offset", (0, 0))
+            scale = settings.get("scale", 1)
+            rotation = settings.get("rotation", 0)
 
-def gen_tab(
-        source_dir: str,
-        fallback_dir: str,
-        dest: str,
-        agent: str,
-        skin_idx: int,
-        offset: Tuple[int, int] = (0, 0),
-        scale: float = 1.0,
-        rotation: float = 0.0
-) -> None:
-    skin_str: str = ""
-    if skin_idx > 0:
-        skin_str = "Skin" + (str(skin_idx) if skin_idx > 1 else "")
+            output_path = os.path.join(dest, resource_type, f"{filename}.png")
 
-    if source_dir != "sources":
-        skin_str += os.path.basename(source_dir)
+            print(
+                f"[{agent}/{skin}/{variant}] Generating image resource "
+                f"'{resource_type}' "
+                "({ "
+                f"offset: {offset}, "
+                f"scale: {scale}, "
+                f"rotation: {rotation} "
+                "})"
+            )
 
-    print(f"Creating tab for {agent} {skin_str} ({offset}, {scale}, {rotation})")
-    if not os.path.isfile(f"{source_dir}/{agent}{skin_str}.png"):
-        image = f"{source_dir}/{agent}.png"
-    else:
-        image: str = f"{source_dir}/{agent}{skin_str}.png"
-
-    if not os.path.isfile(image):
-        print(f"Source file {image} not found! Skipping...")
-        return
-
-    apply_mask(
-        size=(358, 128),
-        final_size=(150, 54),
-        mask_path="masks/tab.png",
-        image_path=image,
-        output_path=f"{dest}/tab/{agent}{skin_str}.png",
-        image_offset=offset,
-        image_scale=scale,
-        image_rotation=rotation
-    )
-
-def gen_round(
-        source_dir: str,
-        fallback_dir: str,
-        dest: str,
-        agent: str,
-        skin_idx: int,
-        offset: Tuple[int, int] = (0, 0),
-        scale: float = 1.0,
-        rotation: float = 0.0
-) -> None:
-    skin_str: str = ""
-    if skin_idx > 0:
-        skin_str = "Skin" + (str(skin_idx) if skin_idx > 1 else "")
-
-    if source_dir != "sources":
-        skin_str += os.path.basename(source_dir)
-
-    print(f"Creating round for {agent} {skin_str} ({offset}, {scale}, {rotation})")
-    if not os.path.isfile(f"{source_dir}/{agent}{skin_str}.png"):
-        image = f"{source_dir}/{agent}.png"
-    else:
-        image: str = f"{source_dir}/{agent}{skin_str}.png"
-
-    if not os.path.isfile(image):
-        print(f"Source file {image} not found!")
-
-        if FALLBACK_MODE == "skip":
-            print
-        return
-
-    apply_mask(
-        size=(284, 284),
-        final_size=(150, 150),
-        mask_path="masks/round.png",
-        image_path=image,
-        output_path=f"{dest}/round/{agent}{skin_str}.png",
-        image_offset=offset,
-        image_scale=scale,
-        image_rotation=rotation
-    )
+            apply_mask(
+                size=info["size"],
+                mask_path=f"masks/{resource_type}.png",
+                image_path=source,
+                output_path=output_path,
+                image_offset=offset,
+                image_scale=scale,
+                image_rotation=rotation,
+                final_size=info["final_size"]
+            )

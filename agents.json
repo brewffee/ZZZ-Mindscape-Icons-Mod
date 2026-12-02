@@ -398,9 +398,9 @@
       "round": { "hash": "70c01f29", "offset": [-380, 80], "scale": 0.8, "rotation": 0 }
     },
     {
-      "tab": { "hash": "7b437bab", "offset": [-200, 82], "scale": 0.7, "rotation": 0 },
-      "select": { "hash": "8100ba0b", "offset": [-200, 64], "scale": 0.7, "rotation": 0 },
-      "round": { "hash": "????????", "offset": [-210, 130], "scale": 0.7, "rotation": 0 }
+      "tab": { "hash": "7b437bab", "offset": [-370, 50], "scale": 0.75, "rotation": 0 },
+      "select": { "hash": "8100ba0b", "offset": [-320, 140], "scale": 0.8, "rotation": -15 },
+      "round": { "hash": "????????", "offset": [-380, 80], "scale": 0.8, "rotation": 0 }
     }
   ],
   "Roxy": [

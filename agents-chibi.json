@@ -202,7 +202,7 @@
     {
       "select": { "hash": "c30f539e", "offset": [-5, 0], "scale": 4.0, "rotation": 0.0 },
       "tab": { "hash": "99e30fdc", "offset": [0, 0], "scale": 3.0, "rotation": 0.0 },
-      "round": { "hash": "0dc255de", "offset": [0, 0], "scale": 1.42, "rotation": 0.0 }
+      "round": { "hash": "c8539b01", "offset": [0, 0], "scale": 1.42, "rotation": 0.0 }
     }
   ],
   "Koleda": [
@@ -416,7 +416,7 @@
     {
       "select": { "hash": "ddc0a9f5", "offset": [-15, 0], "scale": 4.0, "rotation": 0.0 },
       "tab": { "hash": "26d1c3fe", "offset": [0, -18], "scale": 1.5, "rotation": 0.0 },
-      "round": { "hash": "d38d5238", "offset": [0, 0], "scale": 1.42, "rotation": 0.0 }
+      "round": { "hash": "70c01f29", "offset": [0, 0], "scale": 1.42, "rotation": 0.0 }
     }
   ],
   "Roxy": [
@@ -503,7 +503,7 @@
     {
       "select": { "hash": "cd5ec45d", "offset": [-22, 0], "scale": 3.6, "rotation": 0.0 },
       "tab": { "hash": "8eb0249e", "offset": [0, 0], "scale": 1.8, "rotation": 0.0 },
-      "round": { "hash": "e8f244d0", "offset": [0, 0], "scale": 1.42, "rotation": 0.0 }
+      "round": { "hash": "f52fc265", "offset": [0, 0], "scale": 1.42, "rotation": 0.0 }
     }
   ],
   "Sunna": [

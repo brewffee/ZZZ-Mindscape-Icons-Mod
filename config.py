@@ -17,11 +17,15 @@ AGENTS: list[str] = []
 # specified in the AGENTS list
 FILTER_EXCLUDE: bool = True
 
-# todo: ini only mode
+
 
 DATA_FILE: str = "agents_new.json"
-# todo: prefer a k(name) v(path) format
-SOURCE_DIRS: list[str] = ["sources_new/M6", "sources_new/M3"]
+
+# Each variant uses a source directory named after the variant:
+# SOURCE_DIR / variant / <Agent><Skin>.png
+SOURCE_DIR: str = "sources_new"
+VARIANTS: list[str] = ["M6", "M3"]
+
 EXPORT_DIR: str = "export"
 
 # Should the export directory be cleaned before generation?
@@ -35,13 +39,19 @@ CLEAN_EXPORTS: bool = False
 #   Should the INI file be split into multiple files by icon type?
 #   SPLIT_INI: bool = False
 
-# A list of resource types to generate. Valid options can be "Select", "Tab",
-# "Round", or "Portrait".
-RESOURCE_TYPES: list[str] = ["Select", "Tab", "Round"]
+# todo: ini only mode
+#   INI_ONLY: bool = False
+
+# A list of resource types to generate. Valid options can be "select", "tab",
+# "round", or "portrait".
+RESOURCE_TYPES: list[str] = ["select", "tab", "round"]
 
 # The keybind used for switching between variants. If there are no additional
 # variants, this field can also be left blank.
 VARIANT_KEYBIND: str = "ctrl space"
+
+# write description
+EXTRA_VARIANT_KEYBIND: str = "ctrl shift space"
 
 # todo: should probably make this optional
 # The keybinds used for enabling/disabling each resource type. The order of

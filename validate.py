@@ -2,6 +2,10 @@ import os.path
 
 import config
 
+VALID_TYPES = {"tab", "select", "round", "portrait"}
+
+# --------------------------------------------------------------
+
 def pre_check():
     if not bool(config.MOD_NAME):
         print("No mod name provided! Falling back to a default value...")
@@ -10,7 +14,7 @@ def pre_check():
     if not bool(config.MOD_VERSION):
         config.MOD_VERSION = "1.0.0"
 
-    if config.FILTER_EXCLUDE == False and len(config.AGENTS) == 0:
+    if not config.FILTER_EXCLUDE and not config.AGENTS:
         print(
             "`FILTER_EXCLUDE` is false, but no agents were specified! If you "
             "mean to process all agents, set `FILTER_EXCLUDE` to `True` in "
@@ -20,7 +24,7 @@ def pre_check():
         print("Nothing left to do, aborting...")
         exit(1)
 
-    if not os.path.exists(config.DATA_FILE):
+    if not os.path.isfile(config.DATA_FILE):
         print(
             f"The data file `{config.DATA_FILE}` does not exist! Make sure the"
             "path provided to `DATA_FILE` in `config.py` is correct!"
@@ -29,7 +33,7 @@ def pre_check():
         exit(1)
 
     # todo: ini only check
-    if not bool(config.SOURCE_DIRS): # and not config.INI_ONLY
+    if not config.SOURCE_DIR: # and not config.INI_ONLY
         print(
             "No source directories specified! Please supply at least one "
             "directory to the `SOURCE_DIRS` list in `config.py`!"
@@ -37,7 +41,25 @@ def pre_check():
         print("Cannot resolve error automatically, aborting...")
         exit(1)
 
-    if not bool(config.EXPORT_DIR):
+    if not config.VARIANTS:
+        print(
+            "No variants to generate! Ensure there is at least one variant"
+            "inside of `SORUCE_DIR`, and that it is added to the `VARIANTS` "
+            "list in `config.py`!"
+        )
+        print("Cannot resolve error automatically, aborting...")
+        exit(1)
+
+    if len(config.VARIANTS) != len(set(config.VARIANTS)):
+        print(
+            "Duplicate variant names found in config! Please fix the "
+            "`VARIANTS` list in `config.py` before continuing!"
+        )
+        print("Cannot resolve error automatically, aborting...")
+        exit(1)
+
+
+    if not config.EXPORT_DIR:
         print(
             "No export directory specified! Please provide a valid export "
             "directory in `config.py`!"
@@ -50,6 +72,7 @@ def pre_check():
             test_path = os.path.join(config.EXPORT_DIR, "test.txt")
             with open(test_path, "w", encoding="utf-8") as f:
                 f.write("Looking good!")
+            os.remove(test_path)
         except Exception as e:
             print(
                 f"Encountered an error while testing the export directory: {e}"
@@ -57,17 +80,24 @@ def pre_check():
             print("Cannot resolve error automatically, aborting...")
             exit(1)
 
-        os.remove(os.path.join(config.EXPORT_DIR, "test.txt"))
-
-    if not bool(config.RESOURCE_TYPES):
+    if not config.RESOURCE_TYPES:
         print(
             "No resource types specified! This may be due to an error in the " 
-            "config. Please check that RESOURCE_TYPES in `config.py` has "
+            "config. Please check that `RESOURCE_TYPES` in `config.py` has "
             "at least one value specified, or that the name is typed correctly."
+            f"Accepted resource types are:  {', '.join(VALID_TYPES)}."
         )
         print("Cannot resolve error automatically, aborting...")
         exit(1)
 
-
-
-
+    invalid_types = set(config.RESOURCE_TYPES) - VALID_TYPES
+    if invalid_types:
+        print(
+            f"Unknown resource types: {', '.join(sorted(invalid_types))}! "
+            "Please check that `RESOURCE_TYPES` in `config.py` has "
+            "at least one value specified, or that the name is typed"
+            " correctly. "
+            f"\nAccepted resource types are: {', '.join(VALID_TYPES)}."
+        )
+        print("Cannot resolve error automatically, aborting...")
+        exit(1)

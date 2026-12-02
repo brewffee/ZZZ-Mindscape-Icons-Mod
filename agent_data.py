@@ -1,93 +1,205 @@
 import os
 import json
 
-from config import FILTER_EXCLUDE, AGENTS, SOURCE_DIRS, DATA_FILE
+from config import FILTER_EXCLUDE, AGENTS, SOURCE_DIR, DATA_FILE, VARIANTS
+from validate import VALID_TYPES
 
+# todo: is passing an extra variant despite not having a valid base variant
 # --------------------------------------------------------------
 
-agent_data: dict
-def collect():
+def collect() -> list[dict]:
     print("Collecting agents...")
 
-    global agent_data
-    with open(DATA_FILE, "rt", encoding="utf-8") as d:
+    with open(DATA_FILE, "rt", encoding="utf-8") as data_file:
         print(f"Using {DATA_FILE} as data source...")
-        agent_data = json.load(d)
+        raw_data = json.load(data_file)
 
     # quick validation of agent names
     for agent in AGENTS:
-        if agent not in agent_data:
+        if agent not in raw_data:
             print(
-                f"Requested agent '{agent}' could not be found! Make sure the "
-                "agent's name is spelled correctly, or add them to the "
-                "agents.json file if you haven't already."
+                f"Requested agent '{agent}' could not be found! Make sure "
+                "the name is spelled correctly, or add it to the data file."
             )
+
 
     # exclude/include filters
     if FILTER_EXCLUDE:
-        agent_data = {k: agent_data[k] for k in agent_data if k not in AGENTS}
+        raw_data = {k: data for k, data in raw_data.items() if k not in AGENTS}
     else:
-        agent_data = {k: agent_data[k] for k in agent_data if k in AGENTS}
+        raw_data = {k: data for k, data in raw_data.items() if k in AGENTS}
 
-    count = len(agent_data)
-    print(f"Found {count} agent entr{"ies" if count != 1 else "y"}!")
+    count = len(raw_data)
+    print(f"Found {count} agent entr{'ies' if count != 1 else 'y'}!")
     # print([k for k in agent_data])
     print("")
 
-    return validate()
+    return validate(raw_data)
 
-def validate():
+
+def validate(raw_data: dict) -> list[dict]:
     print("Validating agent entries...")
 
-    # validate source files and hashes
-    agents_to_process: dict = {}
-    invalid_entries, valid_entries = 0, 0
-    for [agent, skins] in agent_data.items():
+    entries = []
+    invalid_entries = 0
 
-        # verify a source file exists in <SRC>/<Agent>[Skin].png
-        for i, [skin, data] in enumerate(skins.items()):
-            source_file = f"{agent}{skin}.png"
-            source_lenient = f"{agent}.png"
+    for [agent, agent_info] in raw_data.items():
+        agent_entries, invalid = validate_agent(agent, agent_info)
+        entries.extend(agent_entries)
+        invalid_entries += invalid
 
-            for j, source_dir in enumerate(SOURCE_DIRS):
-                variant_name = os.path.basename(source_dir)
-                if variant_name == "sources":
-                    variant_name = ""
-
-                path = os.path.join(source_dir, source_file)
-                path_lenient = os.path.join(source_dir, source_lenient)
-
-                exists = os.path.exists(path)
-                exists_lenient = os.path.exists(path_lenient) if i == 0 else False
-
-                # todo: handle fallbacks
-                #   if VARIANT_FALLBACK is True, and j0 has a source, add a flag to exp data (dont just regen file)
-                #   same for SKIN_FALLBACK and i0 having source
-                #   probably add data.variant_fallback and data.skin_fallback?
-                # default skin (0) doesn't need a skin name in the source file
-                if not exists and not exists_lenient:
-                    print(
-                        f"[{agent}] Couldn't find a source file for Skin #{i} "
-                        f"'{skin}' in '{source_dir}'! Make sure the file "
-                        f"'{source_file}' "
-                        f"{f"or '{source_lenient}'" if i == 0 else "" }is "
-                        "present in the source directories!"
-                    )
-                    invalid_entries += 1
-                    continue
-                else:
-                    data["source"] = path if exists else path_lenient
-                    valid_entries += 1
-
-                # AnbyStreetStreakM6
-                key = agent + skin + variant_name
-                if key not in agents_to_process:
-                    agents_to_process[key] = {}
-                agents_to_process[key] = data
-
-    total = valid_entries + invalid_entries
-    print(f"Found {valid_entries}/{total} valid agent entr{"ies" if total != 1 else "y"}!")
-    print(agents_to_process)
+    total = len(entries) + invalid_entries
+    print(
+        f"Found {len(entries)}/{total} valid agent skin entr"
+        f"{"ies" if total != 1 else "y"}!"
+    )
     print("")
 
-    return agents_to_process
+    return entries
+
+
+def validate_agent(agent: str, agent_info: dict) -> tuple[list[dict], int]:
+    skin_data = agent_info.get("data")
+    skin_config = agent_info.get("config")
+
+    entries = []
+    invalid_entries = 0
+
+    # conf vs data match
+    for skin in skin_config:
+        if skin not in skin_data:
+            print(
+                f"[{agent}/{skin}] Found a skin configuration without any "
+                f"associated data! Make sure '{skin}' exists under"
+                f"'{agent}.data', or remove the configuration altogether."
+            )
+            invalid_entries += 1
+
+    for [i, (skin, resources)] in enumerate(skin_data.items()):
+        skin_entries, invalid = validate_skin(
+            agent, skin, i, resources, skin_config.get(skin)
+        )
+        entries.extend(skin_entries)
+        invalid_entries += invalid
+
+    return (entries, invalid_entries)
+
+
+def validate_skin(agent: str, skin: str, index: int, resources: dict, skin_config: dict) -> tuple[list[dict], int]:
+    if skin_config is None:
+        print(
+            f"[{agent}/{skin}] No configuration exists for this skin! Did you "
+            f"forget to add an entry under '{agent}.config'?"
+        )
+        return [], 1
+
+
+    skin_valid = True
+
+    # hash type validation
+    for resource, hash_value in resources.items():
+        if resource not in VALID_TYPES:
+            print(
+                f"[{agent}/{skin}] Unknown resource '{resource}'! Accepted "
+                f"resource types are:  {', '.join(VALID_TYPES)}."
+            )
+            skin_valid = False
+
+    entries = []
+    invalid_entries = 0
+
+    for variant, variant_config in skin_config.items():
+        entry = validate_variant(
+            agent, skin, index, variant, variant_config, resources, skin_valid
+        )
+
+        if entry is None: invalid_entries += 1
+        else: entries.append(entry)
+
+    return (entries, invalid_entries)
+
+
+def validate_variant(agent: str, skin: str, index: int, variant: str, variant_config: dict, resources: dict, skin_valid: bool) -> dict | None:
+    is_extra = variant_config.get("extra", False)
+
+    #todo
+    if not is_extra and variant not in VARIANTS:
+        print(
+            f"[{agent}/{skin}/{variant}] Unknown base variant. Ensure the "
+            f"variant name is typed correctly, or mark it as extra if this is "
+            f"a special resource. "
+        )
+        return None
+
+    resource_config = {
+        r: settings for r, settings in variant_config.items() if r != "extra"
+    }
+
+    if not validate_resources(agent, skin, variant, resource_config, resources):
+        return None
+
+    if not skin_valid:
+        return None
+
+    source_path = get_source_path(agent, skin, variant, index)
+
+    if not os.path.isfile(source_path):
+        print(
+            f"[{agent}/{skin}/{variant}] Couldn't find a source file for skin "
+            f"'{skin}'! Make sure the file '{source_path}' is present! "
+            f"Skipping this entry..."
+        )
+        return None
+
+    return {
+        "agent": agent,
+        "variant": variant,
+        "skin": skin,
+        "index": index,
+        "extra": is_extra,
+        "data": resources,
+        "config": resource_config,
+        "source": source_path,
+    }
+
+
+def validate_resources(agent: str, skin: str, variant: str, resource_config: dict, resources: dict) -> bool:
+    valid = True
+
+    for resource, settings in resource_config.items():
+        if resource not in VALID_TYPES:
+            print(
+                f"[{agent}/{skin}] Unknown resource '{resource}'! Accepted "
+                f"resource types are:  {', '.join(VALID_TYPES)}."
+            )
+            valid = False
+        elif resource not in resources:
+            print(
+                f"[{agent}/{skin}/{variant}/{resource}] Configuration exists "
+                f"for '{resource}', but its hash is missing. Make sure "
+                f"'{resource}: '<hash>' exists inside '{agent}.data.{skin}'."
+            )
+            valid = False
+
+    return valid
+
+
+def get_source_path(agent: str, skin: str, variant: str, index: int) -> str:
+    # default skin (0) doesn't use a skin name in the source file
+    source_names = (
+        [f"{agent}{skin}.png", f"{agent}.png"] if index == 0 else [f"{agent}{skin}.png"]
+    )
+
+    source_dir = os.path.join(SOURCE_DIR, variant)
+
+    for source_name in source_names:
+        source_path = os.path.join(source_dir, source_name)
+
+        # verify a source file exists in <SRC>/<Agent>[Skin].png
+        if os.path.isfile(source_path):
+            return source_path
+
+    return os.path.join(source_dir, source_names[0])
+
+# todo: handle fallbacks: data.variant_fallback and data.skin_fallback?
+

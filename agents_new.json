@@ -1,21 +1,53 @@
 {
   "Anby": {
-    "StreetStreak": {
-      "tab": { "hash": "fcc6b33f", "offset": [-50, 36], "scale": 0.55, "rotation": 0 },
-      "select": { "hash": "ea820cf1", "offset": [-50, 0], "scale": 0.7, "rotation": 0 },
-      "round": { "hash": "6ccdc893", "offset": [-50, 60], "scale": 0.6, "rotation": 0 }
+    "data": {
+      "StreetStreak": { "tab": "fcc6b33f", "select": "ea820cf1", "round": "6ccdc893" }
+    },
+    "config": {
+      "StreetStreak": {
+        "M6": {
+          "tab": { "offset": [-50, 36], "scale": 0.55, "rotation": 0 },
+          "select": { "offset": [-50, 0], "scale": 0.7, "rotation": 0 },
+          "round": { "offset": [-50, 60], "scale": 0.6, "rotation": 0 }
+        },
+        "M3": {
+          "tab": { "offset": [-50, 36], "scale": 0.55, "rotation": 0 },
+          "select": { "offset": [-50, 0], "scale": 0.7, "rotation": 0 },
+          "round": { "offset": [-50, 60], "scale": 0.6, "rotation": 0 }
+        }
+      }
     }
   },
   "Aria": {
-    "EnergeticIdol": {
-      "tab": { "hash": "6b425446", "offset": [0, 40], "scale": 0.7, "rotation": 0 },
-      "select": { "hash": "93e3f638", "offset": [0, 0], "scale": 0.7, "rotation": 0 },
-      "round": { "hash": "c91dc3b0", "offset": [0, 70], "scale": 0.6, "rotation": 0 }
+    "data": {
+      "EnergeticIdol": { "tab": "6b425446",  "select": "93e3f638",  "round": "c91dc3b0" },
+      "DiscordantNote": { "tab": "540da02f", "select": "0ccb351d", "round": "d09c0cad" }
     },
-    "DiscordantNote": {
-      "tab": { "hash": "540da02f", "offset": [0, 40], "scale": 0.7, "rotation": 0 },
-      "select": { "hash": "0ccb351d", "offset": [0, 0], "scale": 0.7, "rotation": 0 },
-      "round": { "hash": "d09c0cad", "offset": [0, 70], "scale": 0.6, "rotation": 0 }
+    "config": {
+      "EnergeticIdol": {
+        "M6": {
+          "tab": { "offset": [0, 40], "scale": 0.7, "rotation": 0 },
+          "select": { "offset": [0, 0], "scale": 0.7, "rotation": 0 },
+          "round": { "offset": [0, 70], "scale": 0.6, "rotation": 0 }
+        },
+        "M3": {
+          "tab": { "offset": [0, 40], "scale": 0.7, "rotation": 0 },
+          "select": { "offset": [0, 0], "scale": 0.7, "rotation": 0 },
+          "round": { "offset": [0, 70], "scale": 0.6, "rotation": 0 }
+        }
+      },
+      "DiscordantNote": {
+        "M6": {
+          "tab": { "offset": [0, 40], "scale": 0.7, "rotation": 0 },
+          "select": { "offset": [0, 0], "scale": 0.7, "rotation": 0 },
+          "round": { "offset": [0, 70], "scale": 0.6, "rotation": 0 }
+        },
+        "M3": {
+          "tab": { "offset": [0, 40], "scale": 0.7, "rotation": 0 },
+          "select": { "offset": [0, 0], "scale": 0.7, "rotation": 0 },
+          "round": { "offset": [0, 70], "scale": 0.6, "rotation": 0 }
+        }
+      }
     }
   }
 }

@@ -5,7 +5,7 @@ from pathlib import Path
 from typing import Optional
 from PIL import Image, PngImagePlugin
 
-from config import RESOURCE_TYPES
+from config import RESOURCE_TYPES, MOD_NAME
 
 # todo: this is hard as fuck to read whopse let's fix that later tho
 # --------------------------------------------------------------
@@ -110,7 +110,9 @@ def generate(entries: list[dict], dest: str) -> None:
             scale = settings.get("scale", 1)
             rotation = settings.get("rotation", 0)
 
-            output_path = os.path.join(dest, resource_type, f"{filename}.png")
+            output_path = os.path.join(
+                dest, MOD_NAME, resource_type, f"{filename}.png"
+            )
 
             print(
                 f"[{agent}/{skin}/{variant}] Generating image resource "

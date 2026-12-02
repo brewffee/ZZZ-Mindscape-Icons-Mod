@@ -31,15 +31,10 @@ textures.generate(agents_to_process, config.EXPORT_DIR)
 
 #validate.post_check(agents_to_process)
 
-# test
-print(
-    ini.create_ini(agents_to_process)
-)
-
-pprint.pp(agents_to_process)
-
 # Generate INI file
-#create_ini()
+ini.write_config(agents_to_process)
+
+#pprint.pp(agents_to_process)
 
 # Export to ZIP
 #export()

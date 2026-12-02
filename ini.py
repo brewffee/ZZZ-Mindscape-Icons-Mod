@@ -1,13 +1,14 @@
-from textwrap import dedent
+import os
+from textwrap import dedent, wrap
 
 from config import AUTHOR, CONTACT, MOD_NAME, MOD_VERSION, REPO_URL, \
     RESOURCE_TYPES, SKIN_KEYBINDS, VARIANT_KEYBIND, VARIANTS, \
-    EXTRA_VARIANT_KEYBIND
+    EXTRA_VARIANT_KEYBIND, EXPORT_DIR
 
 
 def create_header():
     text = f"{MOD_NAME} v{MOD_VERSION}"
-    return f"; {text} {'-' * (60 - len(text))}\n\n"
+    return f"; {text} {'-' * (56 - len(text))}\n\n"
 
 
 def create_toggle(resource_type: str, keybind: str) -> tuple[str, str]:
@@ -25,7 +26,6 @@ def create_toggle(resource_type: str, keybind: str) -> tuple[str, str]:
 
 def create_constants(entries: list[dict]) -> str:
     has_variants = len(VARIANTS) > 1
-    has_extra_variants = False
     has_resource_toggles = len(RESOURCE_TYPES) > 1
 
     # calc max possible extra variants
@@ -45,7 +45,7 @@ def create_constants(entries: list[dict]) -> str:
         return ""
 
     constants_section = dedent(f"""\
-        ; Constants {'-' * (60 - 9)}
+        ; Constants {'-' * (56 - 9)}
 
         [Constants]
     """)
@@ -149,7 +149,7 @@ def create_override(entries: list[dict]) -> str:
 
     overrides = dedent(f"""\
     
-        ; Overrides {'-' * (60 - 9)}
+        ; Overrides {'-' * (56 - 9)}
     """)
 
     for [(agent, skin), skin_data] in agent_skins.items():
@@ -158,7 +158,8 @@ def create_override(entries: list[dict]) -> str:
 
         skin_suffix = "" if skin_index == 0 else skin
 
-        overrides += f"\n; {agent}{skin_suffix} " + "-" * (60 - len(agent)) + "\n"
+        header = agent if skin_index == 0 else f"{agent} ({skin})"
+        overrides += f"\n; {header} " + "-" * (56 - len(header)) + "\n"
 
         for resource_type in RESOURCE_TYPES:
             resource = resource_type.lower()
@@ -265,19 +266,37 @@ def create_footer() -> str:
         f"{REPO_URL}"
     ) if REPO_URL else ""
 
-    return dedent(f"""\
+    footer_content = []
 
-        {author_line}
-        {contact_line}
-        {";" if repo_line else ""}
-        {repo_line}
-    """)
+    for line in (author_line, contact_line, "; ", repo_line):
+        if line:
+            footer_content.extend(
+                wrap(line, width=60, subsequent_indent="; ")
+            )
+
+    return "\n" + "\n".join(footer_content) + "\n"
 
 
-def create_ini(entries: list[dict]) -> str:
-    return (
-        create_header() +
-        create_constants(entries) +
-        create_override(entries) +
-        create_footer()
-    )
+def write_config(entries: list[dict]) -> None:
+    print("Creating INI configuration file...")
+    mod_folder = os.path.join(EXPORT_DIR, MOD_NAME)
+
+    if not os.path.exists(mod_folder):
+        os.makedirs(mod_folder)
+
+    ini_path = os.path.join(mod_folder, f"{MOD_NAME.replace(" ", "")}.ini")
+
+    try:
+        with open(ini_path, 'w', encoding='utf-8') as output:
+            output.write(
+                create_header() +
+                create_constants(entries) +
+                create_override(entries) +
+                create_footer()
+            )
+
+            print(f"Configuration file wrote to {ini_path}!")
+    except Exception as e:
+        print(f"Encountered an error while writing the mod INI: {e}")
+        print("Cannot resolve error automatically, aborting...")
+        exit(1)

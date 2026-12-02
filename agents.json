@@ -391,6 +391,18 @@
       "round": { "hash": "d619b889", "offset": [190, 100], "scale": 0.6, "rotation": 0 }
     }
   ],
+  "Robin": [
+    {
+      "tab": { "hash": "26d1c3fe", "offset": [-370, 50], "scale": 0.75, "rotation": 0 },
+      "select": { "hash": "ddc0a9f5", "offset": [-320, 140], "scale": 0.8, "rotation": -15 },
+      "round": { "hash": "70c01f29", "offset": [-380, 80], "scale": 0.8, "rotation": 0 }
+    },
+    {
+      "tab": { "hash": "7b437bab", "offset": [-200, 82], "scale": 0.7, "rotation": 0 },
+      "select": { "hash": "8100ba0b", "offset": [-200, 64], "scale": 0.7, "rotation": 0 },
+      "round": { "hash": "????????", "offset": [-210, 130], "scale": 0.7, "rotation": 0 }
+    }
+  ],
   "Roxy": [
     {
       "tab": { "hash": "ecc1074a", "offset": [-200, 82], "scale": 0.7, "rotation": -8 },
@@ -435,7 +447,7 @@
     {
       "tab": { "hash": "76cc7a53", "offset": [200, 405], "scale": 0.9, "rotation": 40 },
       "select": { "hash": "c920d099", "offset": [260, 380], "scale": 1, "rotation": 40 },
-      "round": { "hash": "????????", "offset": [200, 410], "scale": 0.9, "rotation": 40 }
+      "round": { "hash": "cc1bcc8d", "offset": [200, 410], "scale": 0.9, "rotation": 40 }
     }
   ],
   "Shunguang": [
@@ -463,17 +475,29 @@
     }
   ],
   "Soldier11": [
-    { 
+    {
       "tab": { "hash": "728f0f41", "offset": [130, 100], "scale": 0.6, "rotation": 10 },
       "select": { "hash": "08853ee2", "offset": [180, 40], "scale": 0.7, "rotation": 0 },
       "round": { "hash": "3b44d8b4", "offset": [150, 100], "scale": 0.6, "rotation": 0 }
     }
   ],
   "Soukaku": [
-    { 
+    {
       "tab": { "hash": "fcc2aca0", "offset": [-170, -30], "scale": 0.5, "rotation": 180 },
       "select": { "hash": "a5e7028e", "offset": [-270, -20], "scale": 0.7, "rotation": 180 },
       "round": { "hash": "f78fd4ac", "offset": [-220, 10], "scale": 0.6, "rotation": 180 }
+    }
+  ],
+    "Sunbringer": [
+    {
+      "tab": { "hash": "8eb0249e", "offset": [-380, -0], "scale": 0.8, "rotation": 0 },
+      "select": { "hash": "cd5ec45d", "offset": [-360, -180], "scale": 0.8, "rotation": 20 },
+      "round": { "hash": "f52fc265", "offset": [-420, 35], "scale": 0.88, "rotation": 0 }
+    },
+    {
+      "tab": { "hash": "09bab0d6", "offset": [-380, -0], "scale": 0.8, "rotation": 0 },
+      "select": { "hash": "8d3e3d8e", "offset": [-360, -180], "scale": 0.8, "rotation": 20 },
+      "round": { "hash": "????????", "offset": [-420, 35], "scale": 0.88, "rotation": 0 }
     }
   ],
   "Sunna": [

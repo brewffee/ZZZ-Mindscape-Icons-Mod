@@ -1,0 +1,6 @@
+Mindscape Icons v3.4-dev
+--------------------------
+[CTRL+Space] - Toggle variant
+[CTRL+ALT+SHIFT+1] On/off select icons
+[CTRL+ALT+SHIFT+2] On/off tab icons
+[CTRL+ALT+SHIFT+3] On/off chain icons

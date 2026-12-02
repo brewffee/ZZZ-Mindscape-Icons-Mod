@@ -1,5 +1,5 @@
 MOD_NAME: str = "Mindscape Icons"
-MOD_VERSION: str = "3.2-dev"
+MOD_VERSION: str = "3.4-dev"
 
 # Mod author information to be printed in the INI file. I recommend updating
 # this with your own contact and information if you're planning to share a

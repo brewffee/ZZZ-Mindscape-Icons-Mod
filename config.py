@@ -18,12 +18,15 @@ AGENTS: list[str] = []
 FILTER_EXCLUDE: bool = True
 
 # todo write description
-DATA_FILE: str = "agents_new.json"
+DATA_FILE: str = "agents.json"
 
+# todo: i can do better
 # Each variant uses a source directory named after the variant:
 # SOURCE_DIR / variant / <Agent><Skin>.png
 SOURCE_DIR: str = "sources_new"
 VARIANTS: list[str] = ["M6", "M3"]
+#todo: extra variants kind of work weird i prob want them to be this instead
+#   SOURCE_DIR / agent / agentskin.png
 
 EXPORT_DIR: str = "export"
 
@@ -31,14 +34,17 @@ EXPORT_DIR: str = "export"
 CLEAN_EXPORTS: bool = False
 
 # todo:
-#   VARIANT_FALLBACK = bool fall back to default variant if variant is missing?
-#   SKIN_FALLBACK = bool fall back to default skin if skin is missing?
+#   I VERY MUCH NEED TO DO THIS RIGHT NOW
+#   fall back to default variant if variant is missing?
+#   VARIANT_FALLBACK: bool = True
+#   .
+#   fall back to default skin if skin is missing?
+#   SKIN_FALLBACK: bool = True
 
-# todo:
+# todo: not very important, will do last
 #   Should the INI file be split into multiple files by icon type?
 #   SPLIT_INI: bool = False
 
-# todo: ini only mode
 # If the generator should skip texture generation and only create the
 # configuration file
 INI_ONLY: bool = False

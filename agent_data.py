@@ -5,10 +5,9 @@ from copy import deepcopy
 from config import FILTER_EXCLUDE, AGENTS, SOURCE_DIR, DATA_FILE, VARIANTS
 from validate import VALID_TYPES, DEFAULT_SETTINGS
 
-
 # --------------------------------------------------------------
 
-def collect() -> list[dict]:
+def collect() -> tuple[list[dict], list]:
     print("Collecting agents...")
 
     with open(DATA_FILE, "rt", encoding="utf-8") as data_file:
@@ -35,7 +34,13 @@ def collect() -> list[dict]:
     # print([k for k in agent_data])
     print("")
 
-    return validate(raw_data)
+    to_process = validate(raw_data)
+
+    with_extras = list(dict.fromkeys(
+        entry["agent"] for entry in to_process if entry["extra"]
+    ))
+
+    return (to_process, with_extras)
 
 
 def validate(raw_data: dict) -> list[dict]:

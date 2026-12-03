@@ -1,528 +1,1453 @@
 {
-  "Alice": [
-    { 
-      "tab": { "hash": "93ef2127", "offset": [-120, 100], "scale": 0.7, "rotation": 30 },
-      "select": { "hash": "7bf57b2b", "offset": [-70, 70], "scale": 0.82, "rotation": 10 },
-      "round": { "hash": "4c8624e0", "offset": [-55, 200], "scale": 0.8, "rotation": 0 }
+  "Alice": {
+    "data": {
+      "CelestianEtiquette": { "tab": "93ef2127", "select": "7bf57b2b", "round": "4c8624e0" },
+      "SeaOfThyme": { "tab": "e65f485b", "select": "be5c555f", "round": "fded7f09" }
     },
-    { 
-      "tab": { "hash": "e65f485b", "offset": [-120, 100], "scale": 0.7, "rotation": 30 },
-      "select": { "hash": "be5c555f", "offset": [-70, 70], "scale": 0.82, "rotation": 10 },
-      "round": { "hash": "fded7f09", "offset": [-55, 200], "scale": 0.8, "rotation": 0 }
+    "config": {
+      "CelestianEtiquette": {
+        "M6": {
+          "tab": { "offset": [-120, 100], "rotation": 30 },
+          "select": { "offset": [-70, 70], "scale": 0.82, "rotation": 10 },
+          "round": { "offset": [-55, 200], "scale": 0.8 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      },
+      "SeaOfThyme": {
+        "M6": {
+          "tab": { "offset": [-120, 100], "rotation": 30 },
+          "select": { "offset": [-70, 70], "scale": 0.82, "rotation": 10 },
+          "round": { "offset": [-55, 200], "scale": 0.8 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      }
     }
-  ],
-  "Anby": [
-    { 
-      "tab": { "hash": "fcc6b33f", "offset": [-50, 36], "scale": 0.55, "rotation": 0 },
-      "select": { "hash": "ea820cf1", "offset": [-50, 0], "scale": 0.7, "rotation": 0 },
-      "round": { "hash": "6ccdc893", "offset": [-50, 60], "scale": 0.6, "rotation": 0 }
-    }
-  ],
-  "Anton": [
-    { 
-      "tab": { "hash": "3ca717ef", "offset": [-40, 130], "scale": 0.66, "rotation": 4 },
-      "select": { "hash": "a6238c73", "offset": [0, 40], "scale": 0.7, "rotation": 0 },
-      "round": { "hash": "849e9321", "offset": [-12, 150], "scale": 0.7, "rotation": 0 }
-    }
-  ],
-  "Aria": [
-    { 
-      "tab": { "hash": "6b425446", "offset": [0, 40], "scale": 0.7, "rotation": 0 },
-      "select": { "hash": "93e3f638", "offset": [0, 0], "scale": 0.7, "rotation": 0 },
-      "round": { "hash": "c91dc3b0", "offset": [0, 70], "scale": 0.6, "rotation": 0 }
+  },
+  "Anby": {
+    "data": {
+      "StreetStreak": { "tab": "fcc6b33f", "select": "ea820cf1", "round": "6ccdc893" }
     },
-    {
-      "tab": { "hash": "540da02f", "offset": [0, 40], "scale": 0.7, "rotation": 0 },
-      "select": { "hash": "0ccb351d", "offset": [0, 0], "scale": 0.7, "rotation": 0 },
-      "round": { "hash": "d09c0cad", "offset": [0, 70], "scale": 0.6, "rotation": 0 }
+    "config": {
+      "StreetStreak": {
+        "M6": {
+          "tab": { "offset": [-50, 36], "scale": 0.55 },
+          "select": { "offset": [-50, 0] },
+          "round": { "offset": [-50, 60], "scale": 0.6 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      }
     }
-  ],
-  "AriaRobot": [
-    {
-      "round": { "hash": "93cf3e5c", "offset": [0, 70], "scale": 0.6, "rotation": 0 }
+  },
+  "Anton": {
+    "data": {
+      "EarthshakingAxle": { "tab": "3ca717ef", "select": "a6238c73", "round": "849e9321" }
     },
-    {
-      "round": { "hash": "8f0591cd", "offset": [0, 70], "scale": 0.6, "rotation": 0 }
+    "config": {
+      "EarthshakingAxle": {
+        "M6": {
+          "tab": { "offset": [-40, 130], "scale": 0.66, "rotation": 4 },
+          "select": { "offset": [0, 40] },
+          "round": { "offset": [-12, 150] }
+        },
+        "M3": {
+          "inherit": true
+        }
+      }
     }
-  ],
-  "Astra": [
-    { 
-      "tab": { "hash": "df13c5de", "offset": [80, 40], "scale": 0.5, "rotation": 0 },
-      "select": { "hash": "474d00d2", "offset": [100, 20], "scale": 0.66, "rotation": 0 },
-      "round": { "hash": "991a5e85", "offset": [100, 75], "scale": 0.55, "rotation": 0 }
+  },
+  "Aria": {
+    "data": {
+      "EnergeticIdol": { "tab": "6b425446", "select": "93e3f638", "round": "c91dc3b0" },
+      "CutenessLoading": { "tab": "540da02f", "select": "0ccb351d", "round": "d09c0cad" },
+      "DiscordantNote": { "tab": "8b625a6a", "select": "8935e914", "round": "d19ac410" }
     },
-    { 
-      "tab": { "hash": "1ed7d804", "offset": [80, 40], "scale": 0.5, "rotation": 0 },
-      "select": { "hash": "67d1b710", "offset": [100, 20], "scale": 0.66, "rotation": 0 },
-      "round": { "hash": "5cbf8663", "offset": [100, 75], "scale": 0.55, "rotation": 0 }
+    "config": {
+      "EnergeticIdol": {
+        "M6": {
+          "tab": { "offset": [0, 40] },
+          "select": { "offset": [0, 0] },
+          "round": { "offset": [0, 70], "scale": 0.6 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      },
+      "CutenessLoading": {
+        "M6": {
+          "tab": { "offset": [0, 40] },
+          "select": { "offset": [0, 0] },
+          "round": { "offset": [0, 70], "scale": 0.6 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      },
+      "DiscordantNote": {
+        "M6": {
+          "tab": { "offset": [0, 40] },
+          "select": { "offset": [0, 0] },
+          "round": { "offset": [0, 70], "scale": 0.6 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      }
     }
-  ],
-  "Banyue": [
-    { 
-      "tab": { "hash": "37024446", "offset": [100, 230], "scale": 0.6, "rotation": 40 },
-      "select": { "hash": "4bf29b9f", "offset": [300, 122], "scale": 0.9, "rotation": 0 },
-      "round": { "hash": "21fca91f", "offset": [240, 130], "scale": 0.7, "rotation": 0 }
-    }
-  ],
-  "Ben": [
-    { 
-      "tab": { "hash": "a611b261", "offset": [-40, 20], "scale": 0.5, "rotation": 0 },
-      "select": { "hash": "04756464", "offset": [0, 0], "scale": 0.7, "rotation": 0 },
-      "round": { "hash": "4543102a", "offset": [-70, 20], "scale": 0.7, "rotation": 0 }
-    }
-  ],
-  "Billy": [
-    { 
-      "tab": { "hash": "de11fb92", "offset": [-80, 110], "scale": 0.7, "rotation": 0 },
-      "select": { "hash": "76a27829", "offset": [0, 0], "scale": 0.7, "rotation": 0 },
-      "round": { "hash": "954e655e", "offset": [-120, 140], "scale": 0.8, "rotation": 0 }
-    }
-  ],
-  "Burnice": [
-    { 
-      "tab": { "hash": "ef514533", "offset": [-110, 20], "scale": 0.7, "rotation": 0 },
-      "select": { "hash": "56258fce", "offset": [-90, 0], "scale": 0.7, "rotation": 0 },
-      "round": { "hash": "a02782f7", "offset": [-100, 50], "scale": 0.7, "rotation": 0 }
-    }
-  ],
-  "Caesar": [
-    {
-      "tab": { "hash": "d3e117bb", "offset": [-120, 50], "scale": 0.44, "rotation": 0 },
-      "select": { "hash": "a580c5c6", "offset": [-170, 0], "scale": 0.6, "rotation": 0 },
-      "round": { "hash": "6bc4f466", "offset": [-200, 80], "scale": 0.6, "rotation": 0 }
-    }
-  ],
-  "Cissia": [
-    {
-      "tab": { "hash": "b764f7fc", "offset": [-80, 86], "scale": 0.58, "rotation": -15 },
-      "select": { "hash": "e69be151", "offset": [-40, 70], "scale": 0.7, "rotation": -30 },
-      "round": { "hash": "ae23fb06", "offset": [-120, 80], "scale": 0.6, "rotation": 0 }
-    }
-  ],
-  "Claret": [
-    {
-      "tab": { "hash": "f97546f3", "offset": [-70, 80], "scale": 0.7, "rotation": -4 },
-      "select": { "hash": "4162e8be", "offset": [-50, 20], "scale": 0.68, "rotation": -10 },
-      "round": { "hash": "93be04ad", "offset": [-90, 95], "scale": 0.7, "rotation": 0 }
-    }
-  ],
-  "Corin": [
-    { 
-      "tab": { "hash": "1f4fea0b", "offset": [-30, 40], "scale": 0.55, "rotation": 0 },
-      "select": { "hash": "9ec5D7fe", "offset": [0, 0], "scale": 0.7, "rotation": 0 },
-      "round": { "hash": "b548d6a2", "offset": [0, 40], "scale": 0.7, "rotation": 0 }
-    }
-  ],
-  "Dialyn": [
-    { 
-      "tab": { "hash": "96c4e0ac", "offset": [180, 80], "scale": 0.7, "rotation": -10 },
-      "select": { "hash": "3c1eae4a", "offset": [185, 40], "scale": 0.73, "rotation": 0 },
-      "round": { "hash": "8fdb72b1", "offset": [220, 160], "scale": 0.9, "rotation": 0 }
-    }
-  ],
-  "Ellen": [
-    { 
-      "tab": { "hash": "6c54850d", "offset": [110, 210], "scale": 0.55, "rotation": 40 },
-      "select": { "hash": "6fdd590c", "offset": [280, 40], "scale": 0.7, "rotation": 0 },
-      "round": { "hash": "d82e1165", "offset": [210, 210], "scale": 0.6, "rotation": 30 }
+  },
+  "AriaRobot": {
+    "data": {
+      "EnergeticIdol": { "round": "93cf3e5c" },
+      "DiscordantNote": { "round": "8f0591cd" }
     },
-    { 
-      "tab": { "hash": "a5c30495", "offset": [110, 210], "scale": 0.55, "rotation": 40 },
-      "select": { "hash": "1c162e63", "offset": [280, 40], "scale": 0.7, "rotation": 0 },
-      "round": { "hash": "688d0cbe", "offset": [210, 210], "scale": 0.6, "rotation": 30 }
+    "config": {
+      "EnergeticIdol": {
+        "M6": {
+          "round": { "offset": [0, 70], "scale": 0.6 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      },
+      "DiscordantNote": {
+        "M6": {
+          "round": { "offset": [0, 70], "scale": 0.6 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      }
     }
-  ],
-  "Evelyn": [
-    { 
-      "tab": { "hash": "579a4b03", "offset": [-360, 155], "scale": 0.7, "rotation": 0 },
-      "select": { "hash": "30a3ba9e", "offset": [-480, 140], "scale": 1, "rotation": 0 },
-      "round": { "hash": "688d0cbe", "offset": [-390, 170], "scale": 0.8, "rotation": 0 }
-    }
-  ],
-  "Grace": [
-    { 
-      "tab": { "hash": "0671beba", "offset": [400, 70], "scale": 0.7, "rotation": 0 },
-      "select": { "hash": "405493ef", "offset": [460, 20], "scale": 0.8, "rotation": 0 },
-      "round": { "hash": "8dad1963", "offset": [450, 90], "scale": 0.77, "rotation": 0 }
-    }
-  ],
-  "Harumasa": [
-    { 
-      "tab": { "hash": "dea2ec24", "offset": [-350, 40], "scale": 0.6, "rotation": 0 },
-      "select": { "hash": "01a28d1f", "offset": [-430, 30], "scale": 0.8, "rotation": 0 },
-      "round": { "hash": "12513be6", "offset": [-400, 80], "scale": 0.66, "rotation": 0 }
-    }
-  ],
-  "Hugo": [
-    { 
-      "tab": { "hash": "8d1e4119", "offset": [150, 85], "scale": 0.6, "rotation": 0 },
-      "select": { "hash": "30697268", "offset": [200, 20], "scale": 0.7, "rotation": 0 },
-      "round": { "hash": "e5d92bd2", "offset": [210, 110], "scale": 0.7, "rotation": 0 }
-    }
-  ],
-  "Jane": [
-    { 
-      "tab": { "hash": "cbe98417", "offset": [260, 110], "scale": 0.6, "rotation": 0 },
-      "select": { "hash": "96cc573a", "offset": [340, 30], "scale": 0.7, "rotation": 0 },
-      "round": { "hash": "7a22d3bb", "offset": [300, 140], "scale": 0.7, "rotation": 0 }
+  },
+  "Astra": {
+    "data": {
+      "ScarletRock": { "tab": "df13c5de", "select": "474d00d2", "round": "991a5e85" },
+      "Chandelier": { "tab": "1ed7d804", "select": "67d1b710", "round": "5cbf8663" }
     },
-    {
-      "tab": { "hash": "b44ac3ee", "offset": [260, 110], "scale": 0.6, "rotation": 0 },
-      "select": { "hash": "85760b49", "offset": [340, 30], "scale": 0.7, "rotation": 0 },
-      "round": { "hash": "b592dbb6", "offset": [300, 140], "scale": 0.7, "rotation": 0 }
+    "config": {
+      "ScarletRock": {
+        "M6": {
+          "tab": { "offset": [80, 40], "scale": 0.5 },
+          "select": { "offset": [100, 20], "scale": 0.66 },
+          "round": { "offset": [100, 75], "scale": 0.55 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      },
+      "Chandelier": {
+        "M6": {
+          "tab": { "offset": [80, 40], "scale": 0.5 },
+          "select": { "offset": [100, 20], "scale": 0.66 },
+          "round": { "offset": [100, 75], "scale": 0.55 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      }
     }
-  ],
-  "JuFufu": [
-    { 
-      "tab": { "hash": "4c40d3aa", "offset": [-180, 120], "scale": 0.5, "rotation": 0 },
-      "select": { "hash": "bbb6a093", "offset": [-290, 90], "scale": 0.77, "rotation": 0 },
-      "round": { "hash": "1f0d24b6", "offset": [-250, 140], "scale": 0.66, "rotation": 0 }
-    }
-  ],
-  "Koleda": [
-    { 
-      "tab": { "hash": "e9146789", "offset": [50, 40], "scale": 0.7, "rotation": 0 },
-      "select": { "hash": "0c8caa1e", "offset": [20, 20], "scale": 0.74, "rotation": 0 },
-      "round": { "hash": "81d340f2", "offset": [20, 80], "scale": 0.8, "rotation": 0 }
-    }
-  ],
-  "Lighter": [
-    { 
-      "tab": { "hash": "a302421d", "offset": [230, 50], "scale": 0.5, "rotation": 0 },
-      "select": { "hash": "d2059699", "offset": [300, 0], "scale": 0.7, "rotation": 0 },
-      "round": { "hash": "2693b31c", "offset": [230, 65], "scale": 0.5, "rotation": 0 }
-    }
-  ],
-  "Lucia": [
-    { 
-      "tab": { "hash": "8ef7845d", "offset": [280, 160], "scale": 0.6, "rotation": 210 },
-      "select": { "hash": "b9db2c8d", "offset": [400, 160], "scale": 0.86, "rotation": 210 },
-      "round": { "hash": "9d2c4b70", "offset": [340, 210], "scale": 0.7, "rotation": 210 }
-    }
-  ],
-  "Lucy": [
-    { 
-      "tab": { "hash": "66494aea", "offset": [-40, 10], "scale": 0.66, "rotation": 0 },
-      "select": { "hash": "0B482873", "offset": [-20, -40], "scale": 0.7, "rotation": 0 },
-      "round": { "hash": "7ac49f1e", "offset": [-40, 20], "scale": 0.7, "rotation": 0 }
+  },
+  "Banyue": {
+    "data": {
+      "BlazestoneHeart": { "tab": "37024446", "select": "4bf29b9f", "round": "21fca91f" }
     },
-    {
-      "tab": { "hash": "f4ec9dc2", "offset": [-40, 10], "scale": 0.66, "rotation": 0 },
-      "select": { "hash": "f0c25ba0", "offset": [-20, -40], "scale": 0.7, "rotation": 0 },
-      "round": { "hash": "c46cd543", "offset": [-40, 20], "scale": 0.7, "rotation": 0 }
+    "config": {
+      "BlazestoneHeart": {
+        "M6": {
+          "tab": { "offset": [100, 230], "scale": 0.6, "rotation": 40 },
+          "select": { "offset": [300, 122], "scale": 0.9 },
+          "round": { "offset": [240, 130] }
+        },
+        "M3": {
+          "inherit": true
+        }
+      }
     }
-  ],
-  "Lycaon": [
-    { 
-      "tab": { "hash": "4f0296bc", "offset": [380, 50], "scale": 0.7, "rotation": 0 },
-      "select": { "hash": "bb7346b4", "offset": [460, 30], "scale": 0.8, "rotation": 0 },
-      "round": { "hash": "d1b9a355", "offset": [390, 80], "scale": 0.7, "rotation": 0 }
-    }
-  ],
-  "Manato": [
-    { 
-      "tab": { "hash": "9ac8ed71", "offset": [190, 140], "scale": 0.7, "rotation": 0 },
-      "select": { "hash": "63c1a589", "offset": [240, 110], "scale": 0.88, "rotation": 0 },
-      "round": { "hash": "05e10a5f", "offset": [210, 180], "scale": 0.77, "rotation": 0 }
+  },
+  "Ben": {
+    "data": {
+      "FluffyBeastking": { "tab": "a611b261", "select": "04756464", "round": "4543102a" }
     },
-    { 
-      "tab": { "hash": "ae9eee53", "offset": [190, 140], "scale": 0.7, "rotation": 0 },
-      "select": { "hash": "1d2d2c2a", "offset": [240, 110], "scale": 0.88, "rotation": 0 },
-      "round": { "hash": "6f59e585", "offset": [210, 180], "scale": 0.77, "rotation": 0 }
+    "config": {
+      "FluffyBeastking": {
+        "M6": {
+          "tab": { "offset": [-40, 20], "scale": 0.5 },
+          "select": { "offset": [0, 0] },
+          "round": { "offset": [-70, 20] }
+        },
+        "M3": {
+          "inherit": true
+        }
+      }
     }
-  ],
-  "Miyabi": [
-    { 
-      "tab": { "hash": "70d8c49c", "offset": [50, 40], "scale": 0.55, "rotation": 10 },
-      "select": { "hash": "174309bb", "offset": [50, 86], "scale": 0.8, "rotation": 10 },
-      "round": { "hash": "a9ecce2f", "offset": [65, 60], "scale": 0.6, "rotation": 0 }
+  },
+  "Billy": {
+    "data": {
+      "ShiningStarlightCostume": { "tab": "de11fb92", "select": "76a27829", "round": "954e655e" }
     },
-    {
-      "tab": { "hash": "3a9f8a9f", "offset": [50, 40], "scale": 0.55, "rotation": 10 },
-      "select": { "hash": "ac04c2f1", "offset": [50, 86], "scale": 0.8, "rotation": 10 },
-      "round": { "hash": "322f4744", "offset": [65, 60], "scale": 0.6, "rotation": 0 }
+    "config": {
+      "ShiningStarlightCostume": {
+        "M6": {
+          "tab": { "offset": [-80, 110] },
+          "select": { "offset": [0, 0] },
+          "round": { "offset": [-120, 140], "scale": 0.8 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      }
     }
-  ],
-  "Nangong": [
-    {
-      "tab": { "hash": "f19b08bb", "offset": [-90, 100], "scale": 0.66, "rotation": 0 },
-      "select": { "hash": "96dc628c", "offset": [-90, 100], "scale": 0.7, "rotation": 0 },
-      "round": { "hash": "8843a0d2", "offset": [-80, 120], "scale": 0.6, "rotation": 0 }
+  },
+  "Burnice": {
+    "data": {
+      "WildfireRave": { "tab": "ef514533", "select": "56258fce", "round": "a02782f7" }
     },
-    {
-      "tab": { "hash": "b34e9d55", "offset": [-90, 100], "scale": 0.66, "rotation": 0 },
-      "select": { "hash": "02f95f93", "offset": [-90, 100], "scale": 0.7, "rotation": 0 },
-      "round": { "hash": "2def8355", "offset": [-80, 120], "scale": 0.6, "rotation": 0 }
+    "config": {
+      "WildfireRave": {
+        "M6": {
+          "tab": { "offset": [-110, 20] },
+          "select": { "offset": [-90, 0] },
+          "round": { "offset": [-100, 50] }
+        },
+        "M3": {
+          "inherit": true
+        }
+      }
     }
-  ],
-  "Nekomata": [
-    { 
-      "tab": { "hash": "273ec328", "offset": [-60, 175], "scale": 0.6, "rotation": -70 },
-      "select": { "hash": "309b1c34", "offset": [-100, 180], "scale": 0.72, "rotation": -60 },
-      "round": { "hash": "584cb653", "offset": [-60, 210], "scale": 0.6, "rotation": -70 }
-    }
-  ],
-  "Nicole": [
-    { 
-      "tab": { "hash": "76b8d2f3", "offset": [120, 90], "scale": 0.6, "rotation": 0 },
-      "select": { "hash": "5dbcc13c", "offset": [160, 40], "scale": 0.72, "rotation": 0 },
-      "round": { "hash": "06765346", "offset": [130, 110], "scale": 0.6, "rotation": 0 }
+  },
+  "Caesar": {
+    "data": {
+      "InfernoJoyride": { "tab": "d3e117bb", "select": "a580c5c6", "round": "6bc4f466" }
     },
-    { 
-      "tab": { "hash": "a39a4c20", "offset": [120, 90], "scale": 0.6, "rotation": 0 },
-      "select": { "hash": "623bd6fa", "offset": [160, 40], "scale": 0.72, "rotation": 0 },
-      "round": { "hash": "b5da3f40", "offset": [130, 110], "scale": 0.6, "rotation": 0 }
+    "config": {
+      "InfernoJoyride": {
+        "M6": {
+          "tab": { "offset": [-120, 50], "scale": 0.44 },
+          "select": { "offset": [-170, 0], "scale": 0.6 },
+          "round": { "offset": [-200, 80], "scale": 0.6 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      }
     }
-  ],
-  "Norma": [
-    {
-      "tab": { "hash": "6350ab0a", "offset": [-120, 80], "scale": 0.7, "rotation": 0 },
-      "select": { "hash": "0d5d76d4", "offset": [-120, 60], "scale": 0.8, "rotation": 0 },
-      "round": { "hash": "b52464c5", "offset": [-120, 80], "scale": 0.8, "rotation": 0 }
-    }
-  ],
-  "Orphie": [
-    { 
-      "tab": { "hash": "19ccda9d", "offset": [60, 80], "scale": 0.66, "rotation": 30 },
-      "select": { "hash": "036afa32", "offset": [90, 80], "scale": 0.9, "rotation": 20 },
-      "round": { "hash": "9f18d234", "offset": [90, 110], "scale": 0.77, "rotation": 20 }
-    }
-  ],
-  "PanYinhu": [
-    { 
-      "tab": { "hash": "46795a4a", "offset": [190, 150], "scale": 0.7, "rotation": 0 },
-      "select": { "hash": "ee0f018a", "offset": [270, 122], "scale": 0.9, "rotation": 0 },
-      "round": { "hash": "89d8b30e", "offset": [180, 150], "scale": 0.7, "rotation": 0 }
+  },
+  "Cissia": {
+    "data": {
+      "SnakeAndMouseGame": { "tab": "b764f7fc", "select": "e69be151", "round": "ae23fb06" }
     },
-    {
-      "tab": { "hash": "e2fe2a89", "offset": [190, 150], "scale": 0.7, "rotation": 0 },
-      "select": { "hash": "15b9c5ac", "offset": [270, 122], "scale": 0.9, "rotation": 0 },
-      "round": { "hash": "03b8a6b3", "offset": [180, 150], "scale": 0.7, "rotation": 0 }
+    "config": {
+      "SnakeAndMouseGame": {
+        "M6": {
+          "tab": { "offset": [-80, 86], "scale": 0.58, "rotation": -15 },
+          "select": { "offset": [-40, 70], "rotation": -30 },
+          "round": { "offset": [-120, 80], "scale": 0.6 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      }
     }
-  ],
-  "Piper": [
-    { 
-      "tab": { "hash": "5aef8344",  "offset": [100, -40], "scale": 0.55, "rotation": -30 },
-      "select": { "hash": "613545a0", "offset": [100, -50], "scale": 0.62, "rotation": -30 },
-      "round": { "hash": "027ddb95", "offset": [100, -20], "scale": 0.55, "rotation": -30 }
-    }
-  ],
-  "Promeia": [
-    {
-      "tab": { "hash": "369964bc", "offset": [410, 210], "scale": 0.7, "rotation": 10 },
-      "select": { "hash": "337bf52a", "offset": [370, 300], "scale": 0.75, "rotation": 30 },
-      "round": { "hash": "aa9a32c9", "offset": [310, 330], "scale": 0.7, "rotation": 30 }
-    }
-  ],
-  "Pulchra": [
-    { 
-      "tab": { "hash": "a1c3c4ac", "offset": [180, 55], "scale": 0.4, "rotation": 0 },
-      "select": { "hash": "d92ae487", "offset": [350, 0], "scale": 0.62, "rotation": 0 },
-      "round": { "hash": "237caec9", "offset": [310, 82], "scale": 0.54, "rotation": 0 }
-    }
-  ],
-  "Pyrois": [
-    {
-      "tab": { "hash": "75ee595e", "offset": [-350, 180], "scale": 0.5, "rotation": -30 },
-      "select": { "hash": "8108a7b1", "offset": [-420, 0], "scale": 0.61, "rotation": 0 },
-      "round": { "hash": "fa1116e4", "offset": [-420, 30], "scale": 0.55, "rotation": 0 }
-    }
-  ],
-  "Qingyi": [
-    { 
-      "tab": { "hash": "6a4daa3a", "offset": [110, 20], "scale": 0.5, "rotation": 0 },
-      "select": { "hash": "567dfad8", "offset": [150, 0], "scale": 0.7, "rotation": 0 },
-      "round": { "hash": "c15c0321", "offset": [120, 55], "scale": 0.6, "rotation": 0 }
-    }
-  ],
-  "Remielle": [
-    {
-      "tab": { "hash": "f9736e2a", "offset": [-10, 155], "scale": 0.8, "rotation": -20 },
-      "select": { "hash": "389f3c5f", "offset": [25, 65], "scale": 0.8, "rotation": -10 },
-      "round": { "hash": "9411f320", "offset": [-10, 155], "scale": 0.8, "rotation": -10 }
+  },
+  "Claret": {
+    "data": {
+      "RedGoldBlaze": { "tab": "f97546f3", "select": "4162e8be", "round": "93be04ad" }
     },
-    {
-      "tab": { "hash": "217abe7b", "offset": [-10, 155], "scale": 0.8, "rotation": -20 },
-      "select": { "hash": "4c468c78", "offset": [25, 65], "scale": 0.8, "rotation": -10 },
-      "round": { "hash": "fa502f0c", "offset": [-10, 155], "scale": 0.8, "rotation": -10 }
+    "config": {
+      "RedGoldBlaze": {
+        "M6": {
+          "tab": { "offset": [-70, 80], "rotation": -4 },
+          "select": { "offset": [-50, 20], "scale": 0.68, "rotation": -10 },
+          "round": { "offset": [-90, 95] }
+        },
+        "M3": {
+          "inherit": true
+        }
+      }
+    }
+  },
+  "Corin": {
+    "data": {
+      "MatchaProfiterole": { "tab": "1f4fea0b", "select": "9ec5D7fe", "round": "b548d6a2" }
     },
-    {
-      "tab": { "hash": "613bd6ab", "offset": [-10, 155], "scale": 0.8, "rotation": -20 },
-      "select": { "hash": "033d8649", "offset": [25, 65], "scale": 0.8, "rotation": -10 },
-      "round": { "hash": "ee92981a", "offset": [-10, 155], "scale": 0.8, "rotation": -10 }
+    "config": {
+      "MatchaProfiterole": {
+        "M6": {
+          "tab": { "offset": [-30, 40], "scale": 0.55 },
+          "select": { "offset": [0, 0] },
+          "round": { "offset": [0, 40] }
+        },
+        "M3": {
+          "inherit": true
+        }
+      }
+    }
+  },
+  "Dialyn": {
+    "data": {
+      "RingingJudgement": { "tab": "96c4e0ac", "select": "3c1eae4a", "round": "8fdb72b1" }
     },
-    {
-      "tab": { "hash": "f1eeaad6", "offset": [-10, 155], "scale": 0.8, "rotation": -20 },
-      "select": { "hash": "488c2e84", "offset": [25, 65], "scale": 0.8, "rotation": -10 },
-      "round": { "hash": "1ff8e74e", "offset": [-10, 155], "scale": 0.8, "rotation": -10 }
+    "config": {
+      "RingingJudgement": {
+        "M6": {
+          "tab": { "offset": [180, 80], "rotation": -10 },
+          "select": { "offset": [185, 40], "scale": 0.73 },
+          "round": { "offset": [220, 160], "scale": 0.9 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      }
     }
-  ],
-  "Rina": [
-    { 
-      "tab": { "hash": "c9a1ebb6", "offset": [190, 80], "scale": 0.6, "rotation": 0 },
-      "select": { "hash": "d090ee99", "offset": [260, 10], "scale": 0.7, "rotation": 0 },
-      "round": { "hash": "d619b889", "offset": [190, 100], "scale": 0.6, "rotation": 0 }
-    }
-  ],
-  "SAnby": [
-    { 
-      "tab": { "hash": "5b73ab49", "offset": [-20, 60], "scale": 0.55, "rotation": 100 },
-      "select": { "hash": "af83bf1f", "offset": [-40, 20], "scale": 0.7, "rotation": 110 },
-      "round": { "hash": "87aaa68a", "offset": [-30, 80], "scale": 0.6, "rotation": 100 }
-    }
-  ],
-  "SBilly": [
-    {
-      "tab": { "hash": "671b64a2", "offset": [140, 160], "scale": 0.82, "rotation": 0 },
-      "select": { "hash": "012eacab", "offset": [160, 85], "scale": 0.88, "rotation": 0 },
-      "round": { "hash": "fdbfdf6b", "offset": [120, 160], "scale": 0.8, "rotation": 0 }
-    }
-  ],
-  "Seed": [
-    { 
-      "tab": { "hash": "5088013d", "offset": [190, 98], "scale": 0.6, "rotation": 0 },
-      "select": { "hash": "3f544258", "offset": [200, 180], "scale": 1, "rotation": 20 },
-      "round": { "hash": "c0f2225f", "offset": [190, 98], "scale": 0.7, "rotation": 0 }
-    }
-  ],
-  "Seth": [
-    { 
-      "tab": { "hash": "870cd37c", "offset": [-40, 105], "scale": 0.6, "rotation": -30 },
-      "select": { "hash": "e3a538c6", "offset": [-40, 80], "scale": 0.72, "rotation": -30 },
-      "round": { "hash": "4e60c93f", "offset": [-50, 120], "scale": 0.6, "rotation": -30 }
-    }
-  ],
-  "Shunguang": [
-    {
-      "tab": { "hash": "8a4c7132", "offset": [-130, 205], "scale": 0.6, "rotation": -45 },
-      "select": { "hash": "1d3d3a23", "offset": [-230, 160], "scale": 0.8, "rotation": -20 },
-      "round": { "hash": "2dfa0ed0", "offset": [-180, 240], "scale": 0.7, "rotation": -30 }
+  },
+  "Ellen": {
+    "data": {
+      "EllenScissorhands": { "tab": "6c54850d", "select": "6fdd590c", "round": "d82e1165" },
+      "OnCampus": { "tab": "a5c30495", "select": "1c162e63", "round": "688d0cbe" }
     },
-    {
-      "tab": { "hash": "64f20e30", "offset": [-130, 205], "scale": 0.6, "rotation": -45 },
-      "select": { "hash": "11998cfc", "offset": [-230, 160], "scale": 0.8, "rotation": -20 },
-      "round": { "hash": "2ca53475", "offset": [-180, 240], "scale": 0.7, "rotation": -30 }
+    "config": {
+      "EllenScissorhands": {
+        "M6": {
+          "tab": { "offset": [110, 210], "scale": 0.55, "rotation": 40 },
+          "select": { "offset": [280, 40] },
+          "round": { "offset": [210, 210], "scale": 0.6, "rotation": 30 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      },
+      "OnCampus": {
+        "M6": {
+          "tab": { "offset": [110, 210], "scale": 0.55, "rotation": 40 },
+          "select": { "offset": [280, 40] },
+          "round": { "offset": [210, 210], "scale": 0.6, "rotation": 30 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      }
     }
-  ],
-  "Sigrid": [
-    {
-      "tab": { "hash": "f579fe69", "offset": [150, 172], "scale": 0.8, "rotation": 10 },
-      "select": { "hash": "e6d9bfd3", "offset": [220, 112], "scale": 1, "rotation": 10 },
-      "round": { "hash": "9d760250", "offset": [134, 172], "scale": 0.8, "rotation": 10 }
+  },
+  "Evelyn": {
+    "data": {
+      "AMothToLight": { "tab": "579a4b03", "select": "30a3ba9e", "round": "688d0cbe" }
     },
-    {
-      "tab": { "hash": "f250d985", "offset": [150, 172], "scale": 0.8, "rotation": 10 },
-      "select": { "hash": "cdf1ed1d", "offset": [220, 112], "scale": 1, "rotation": 10 },
-      "round": { "hash": "59ade3bf", "offset": [134, 172], "scale": 0.8, "rotation": 10 }
+    "config": {
+      "AMothToLight": {
+        "M6": {
+          "tab": { "offset": [-360, 155] },
+          "select": { "offset": [-480, 140], "scale": 1 },
+          "round": { "offset": [-390, 170], "scale": 0.8 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      }
     }
-  ],
-  "Soldier11": [
-    { 
-      "tab": { "hash": "728f0f41", "offset": [130, 100], "scale": 0.6, "rotation": 10 },
-      "select": { "hash": "08853ee2", "offset": [180, 40], "scale": 0.7, "rotation": 0 },
-      "round": { "hash": "3b44d8b4", "offset": [150, 100], "scale": 0.6, "rotation": 0 }
-    }
-  ],
-  "Soukaku": [
-    { 
-      "tab": { "hash": "fcc2aca0", "offset": [-170, -30], "scale": 0.5, "rotation": 180 },
-      "select": { "hash": "a5e7028e", "offset": [-270, -20], "scale": 0.7, "rotation": 180 },
-      "round": { "hash": "f78fd4ac", "offset": [-220, 10], "scale": 0.6, "rotation": 180 }
-    }
-  ],
-  "Sunna": [
-    {
-      "tab": { "hash": "d90b8fb8", "offset": [-80, 100], "scale": 0.66, "rotation": 0 },
-      "select": { "hash": "f1edb9c3", "offset": [-80, 40], "scale": 0.7, "rotation": 0 },
-      "round": { "hash": "dc932323", "offset": [-120, 110], "scale": 0.66, "rotation": 0 }
+  },
+  "Grace": {
+    "data": {
+      "TheIronWitch": { "tab": "0671beba", "select": "405493ef", "round": "8dad1963" }
     },
-    {
-      "tab": { "hash": "b338a781", "offset": [-80, 100], "scale": 0.66, "rotation": 0 },
-      "select": { "hash": "51d6bb11", "offset": [-80, 40], "scale": 0.7, "rotation": 0 },
-      "round": { "hash": "cd2d9aba", "offset": [-120, 110], "scale": 0.66, "rotation": 0 }
+    "config": {
+      "TheIronWitch": {
+        "M6": {
+          "tab": { "offset": [400, 70] },
+          "select": { "offset": [460, 20], "scale": 0.8 },
+          "round": { "offset": [450, 90], "scale": 0.77 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      }
     }
-  ],
-  "Trigger": [
-    { 
-      "tab": { "hash": "7d4b7bd0", "offset": [100, 90], "scale": 0.55, "rotation": 0 },
-      "select": { "hash": "7c87a91d", "offset": [100, 100], "scale": 0.8, "rotation": 30 },
-      "round": { "hash": "8f4ba37c", "offset": [80, 160], "scale": 0.66, "rotation": 30 }
-    }
-  ],
-  "Velina": [
-    {
-      "tab": { "hash": "5e7e9657", "offset": [-150, 230], "scale": 1, "rotation": 0 },
-      "select": { "hash": "60b653bf", "offset": [-150, 130], "scale": 1, "rotation": 0 },
-      "round": { "hash": "4a84b837", "offset": [-150, 230], "scale": 0.95, "rotation": 0 }
+  },
+  "Harumasa": {
+    "data": {
+      "FullFledgedStrings": { "tab": "dea2ec24", "select": "01a28d1f", "round": "12513be6" }
     },
-    {
-      "tab": { "hash": "fbe42396", "offset": [-150, 230], "scale": 1, "rotation": 0 },
-      "select": { "hash": "8d0ac27d", "offset": [-150, 130], "scale": 1, "rotation": 0 },
-      "round": { "hash": "080c1659", "offset": [-150, 230], "scale": 0.95, "rotation": 0 }
+    "config": {
+      "FullFledgedStrings": {
+        "M6": {
+          "tab": { "offset": [-350, 40], "scale": 0.6 },
+          "select": { "offset": [-430, 30], "scale": 0.8 },
+          "round": { "offset": [-400, 80], "scale": 0.66 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      }
     }
-  ],
-  "Vivian": [
-    { 
-      "tab": { "hash": "c4c45127", "offset": [-110, 70], "scale": 0.7, "rotation": 0 },
-      "select": { "hash": "af7488a8", "offset": [-120, 20], "scale": 0.85, "rotation": 0 },
-      "round": { "hash": "f334587a", "offset": [-120, 90], "scale": 0.7, "rotation": 0 }
+  },
+  "Hugo": {
+    "data": {
+      "CrownlessRebellion": { "tab": "8d1e4119", "select": "30697268", "round": "e5d92bd2" }
     },
-    { 
-      "tab": { "hash": "84e06de0", "offset": [-110, 70], "scale": 0.7, "rotation": 0 },
-      "select": { "hash": "ec21351f", "offset": [-120, 20], "scale": 0.85, "rotation": 0 },
-      "round": { "hash": "c88f9303", "offset": [-120, 90], "scale": 0.7, "rotation": 0 }
+    "config": {
+      "CrownlessRebellion": {
+        "M6": {
+          "tab": { "offset": [150, 85], "scale": 0.6 },
+          "select": { "offset": [200, 20] },
+          "round": { "offset": [210, 110] }
+        },
+        "M3": {
+          "inherit": true
+        }
+      }
     }
-  ],
-  "Yanagi": [
-    { 
-      "tab": { "hash": "7d098af3", "offset": [180, 60], "scale": 0.5, "rotation": 2 },
-      "select": { "hash": "dbc0f937", "offset": [250, 30], "scale": 0.7, "rotation": 0 },
-      "round": { "hash": "c4dafc3a", "offset": [180, 80], "scale": 0.55, "rotation": 0 }
-    }
-  ],
-  "Yidhari": [
-    { 
-      "tab": { "hash": "76d31c13", "offset": [210, 30], "scale": 0.7, "rotation": -20 },
-      "select": { "hash": "6e7f941d", "offset": [240, 166], "scale": 0.9, "rotation": 20 },
-      "round": { "hash": "9e794c67", "offset": [280, 40], "scale": 0.7, "rotation": -20 }
-    }
-  ],
-  "Yixuan": [
-    { 
-      "tab": { "hash": "e8b15d3f",  "offset": [10, 100], "scale": 0.5, "rotation": -60 },
-      "select": { "hash": "f0542b34", "offset": [-80, 90], "scale": 0.7, "rotation": -20 },
-      "round": { "hash": "e79910aa", "offset": [-110, 105], "scale": 0.6, "rotation": 0 }
+  },
+  "Jane": {
+    "data": {
+      "HiddenNightfade": { "tab": "cbe98417", "select": "96cc573a", "round": "7a22d3bb" },
+      "NocturneOfLight": { "tab": "b44ac3ee", "select": "85760b49", "round": "b592dbb6" }
     },
-    { 
-      "tab": { "hash": "0fa88007", "offset": [10, 100], "scale": 0.5, "rotation": -60 },
-      "select": { "hash": "c691d56d", "offset": [-80, 90], "scale": 0.7, "rotation": -20 },
-      "round": { "hash": "bd1f1f5e", "offset": [-110, 105], "scale": 0.6, "rotation": 0 }
+    "config": {
+      "HiddenNightfade": {
+        "M6": {
+          "tab": { "offset": [260, 110], "scale": 0.6 },
+          "select": { "offset": [340, 30] },
+          "round": { "offset": [300, 140] }
+        },
+        "M3": {
+          "inherit": true
+        }
+      },
+      "NocturneOfLight": {
+        "M6": {
+          "tab": { "offset": [260, 110], "scale": 0.6 },
+          "select": { "offset": [340, 30] },
+          "round": { "offset": [300, 140] }
+        },
+        "M3": {
+          "inherit": true
+        }
+      }
     }
-  ],
-  "Yuzuha": [
-    { 
-      "tab": { "hash": "8c042e95", "offset": [50, -50], "scale": 0.6, "rotation": 0 },
-      "select": { "hash": "5a87c216", "offset": [80, -64], "scale": 0.78, "rotation": 20 },
-      "round": { "hash": "c164248c", "offset": [100, -50], "scale": 0.7, "rotation": 0 }
+  },
+  "JuFufu": {
+    "data": {
+      "SummitsCuteTiger": { "tab": "4c40d3aa", "select": "bbb6a093", "round": "1f0d24b6" }
     },
-    { 
-      "tab": { "hash": "a4340446", "offset": [50, -50], "scale": 0.6, "rotation": 0 },
-      "select": { "hash": "ba9a27b0", "offset": [80, -64], "scale": 0.78, "rotation": 20 },
-      "round": { "hash": "af2880ae", "offset": [100, -50], "scale": 0.7, "rotation": 0 }
+    "config": {
+      "SummitsCuteTiger": {
+        "M6": {
+          "tab": { "offset": [-180, 120], "scale": 0.5 },
+          "select": { "offset": [-290, 90], "scale": 0.77 },
+          "round": { "offset": [-250, 140], "scale": 0.66 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      }
     }
-  ],
-  "Zhao": [
-    {
-      "tab": { "hash": "f8d54341", "offset": [32, -50], "scale": 0.48, "rotation": 25 },
-      "select": { "hash": "6104019e", "offset": [0, 8], "scale": 0.58, "rotation": 0 },
-      "round": { "hash": "90e4971d", "offset": [20, -10], "scale": 0.5, "rotation": 0 }
+  },
+  "Koleda": {
+    "data": {
+      "HeartHammer": { "tab": "e9146789", "select": "0c8caa1e", "round": "81d340f2" }
+    },
+    "config": {
+      "HeartHammer": {
+        "M6": {
+          "tab": { "offset": [50, 40] },
+          "select": { "offset": [20, 20], "scale": 0.74 },
+          "round": { "offset": [20, 80], "scale": 0.8 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      }
     }
-  ],
-  "ZhuYuan": [
-    { 
-      "tab": { "hash": "01ef757f", "offset": [120, 20], "scale": 0.55, "rotation": 0 },
-      "select": { "hash": "4f01ccaa", "offset": [180, -70], "scale": 0.75, "rotation": -10 },
-      "round": { "hash": "8c95e4d6", "offset": [140, 30], "scale": 0.6, "rotation": 0 }
+  },
+  "Lighter": {
+    "data": {
+      "EverburnEmbers": { "tab": "a302421d", "select": "d2059699", "round": "2693b31c" }
+    },
+    "config": {
+      "EverburnEmbers": {
+        "M6": {
+          "tab": { "offset": [230, 50], "scale": 0.5 },
+          "select": { "offset": [300, 0] },
+          "round": { "offset": [230, 65], "scale": 0.5 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      }
     }
-  ]
+  },
+  "Lucia": {
+    "data": {
+      "WhisperingDreams": { "tab": "8ef7845d", "select": "b9db2c8d", "round": "9d2c4b70" }
+    },
+    "config": {
+      "WhisperingDreams": {
+        "M6": {
+          "tab": { "offset": [280, 160], "scale": 0.6, "rotation": 210 },
+          "select": { "offset": [400, 160], "scale": 0.86, "rotation": 210 },
+          "round": { "offset": [340, 210], "rotation": 210 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      }
+    }
+  },
+  "Lucy": {
+    "data": {
+      "IronfistGentlewoman": { "tab": "66494aea", "select": "0B482873", "round": "7ac49f1e" },
+      "PrincessOnHoliday": { "tab": "f4ec9dc2", "select": "f0c25ba0", "round": "c46cd543" }
+    },
+    "config": {
+      "IronfistGentlewoman": {
+        "M6": {
+          "tab": { "offset": [-40, 10], "scale": 0.66 },
+          "select": { "offset": [-20, -40] },
+          "round": { "offset": [-40, 20] }
+        },
+        "M3": {
+          "inherit": true
+        }
+      },
+      "PrincessOnHoliday": {
+        "M6": {
+          "tab": { "offset": [-40, 10], "scale": 0.66 },
+          "select": { "offset": [-20, -40] },
+          "round": { "offset": [-40, 20] }
+        },
+        "M3": {
+          "inherit": true
+        }
+      }
+    }
+  },
+  "Lycaon": {
+    "data": {
+      "MoonlightPrown": { "tab": "4f0296bc", "select": "bb7346b4", "round": "d1b9a355" }
+    },
+    "config": {
+      "MoonlightPrown": {
+        "M6": {
+          "tab": { "offset": [380, 50] },
+          "select": { "offset": [460, 30], "scale": 0.8 },
+          "round": { "offset": [390, 80] }
+        },
+        "M3": {
+          "inherit": true
+        }
+      }
+    }
+  },
+  "Manato": {
+    "data": {
+      "LoyalWildSoul": { "tab": "9ac8ed71", "select": "63c1a589", "round": "05e10a5f" },
+      "WhiteHeartSilhouette": { "tab": "ae9eee53", "select": "1d2d2c2a", "round": "6f59e585" }
+    },
+    "config": {
+      "LoyalWildSoul": {
+        "M6": {
+          "tab": { "offset": [190, 140] },
+          "select": { "offset": [240, 110], "scale": 0.88 },
+          "round": { "offset": [210, 180], "scale": 0.77 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      },
+      "WhiteHeartSilhouette": {
+        "M6": {
+          "tab": { "offset": [190, 140] },
+          "select": { "offset": [240, 110], "scale": 0.88 },
+          "round": { "offset": [210, 180], "scale": 0.77 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      }
+    }
+  },
+  "Miyabi": {
+    "data": {
+      "FrostgleamDew": { "tab": "70d8c49c", "select": "174309bb", "round": "a9ecce2f" },
+      "DignifiedBlossom": { "tab": "3a9f8a9f", "select": "ac04c2f1", "round": "322f4744" }
+    },
+    "config": {
+      "FrostgleamDew": {
+        "M6": {
+          "tab": { "offset": [50, 40], "scale": 0.55, "rotation": 10 },
+          "select": { "offset": [50, 86], "scale": 0.8, "rotation": 10 },
+          "round": { "offset": [65, 60], "scale": 0.6 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      },
+      "DignifiedBlossom": {
+        "M6": {
+          "tab": { "offset": [50, 40], "scale": 0.55, "rotation": 10 },
+          "select": { "offset": [50, 86], "scale": 0.8, "rotation": 10 },
+          "round": { "offset": [65, 60], "scale": 0.6 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      }
+    }
+  },
+  "Nangong": {
+    "data": {
+      "DreamyDancer": { "tab": "f19b08bb", "select": "96dc628c", "round": "8843a0d2" },
+      "HeartfeltSupport": { "tab": "b34e9d55", "select": "02f95f93", "round": "2def8355" },
+      "RhapsodysMuse": { "tab": "61edf27e", "select": "9f24231b", "round": "0c7bd56d" }
+    },
+    "config": {
+      "DreamyDancer": {
+        "M6": {
+          "tab": { "offset": [-90, 100], "scale": 0.66 },
+          "select": { "offset": [-90, 100] },
+          "round": { "offset": [-80, 120], "scale": 0.6 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      },
+      "HeartfeltSupport": {
+        "M6": {
+          "tab": { "offset": [-90, 100], "scale": 0.66 },
+          "select": { "offset": [-90, 100] },
+          "round": { "offset": [-80, 120], "scale": 0.6 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      },
+      "RhapsodysMuse": {
+        "M6": {
+          "tab": { "offset": [-90, 100], "scale": 0.66 },
+          "select": { "offset": [-90, 100] },
+          "round": { "offset": [-80, 120], "scale": 0.6 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      }
+    }
+  },
+  "Nekomata": {
+    "data": {
+      "CatsGratitude": { "tab": "273ec328", "select": "309b1c34", "round": "584cb653" }
+    },
+    "config": {
+      "CatsGratitude": {
+        "M6": {
+          "tab": { "offset": [-60, 175], "scale": 0.6, "rotation": -70 },
+          "select": { "offset": [-100, 180], "scale": 0.72, "rotation": -60 },
+          "round": { "offset": [-60, 210], "scale": 0.6, "rotation": -70 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      }
+    }
+  },
+  "Nicole": {
+    "data": {
+      "LilSassy": { "tab": "76b8d2f3", "select": "5dbcc13c", "round": "06765346" },
+      "CunningCutie": { "tab": "a39a4c20", "select": "623bd6fa", "round": "b5da3f40" }
+    },
+    "config": {
+      "LilSassy": {
+        "M6": {
+          "tab": { "offset": [120, 90], "scale": 0.6 },
+          "select": { "offset": [160, 40], "scale": 0.72 },
+          "round": { "offset": [130, 110], "scale": 0.6 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      },
+      "CunningCutie": {
+        "M6": {
+          "tab": { "offset": [120, 90], "scale": 0.6 },
+          "select": { "offset": [160, 40], "scale": 0.72 },
+          "round": { "offset": [130, 110], "scale": 0.6 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      }
+    }
+  },
+  "Norma": {
+    "data": {
+      "ImmunityToFools": { "tab": "6350ab0a", "select": "0d5d76d4", "round": "b52464c5" }
+    },
+    "config": {
+      "ImmunityToFools": {
+        "M6": {
+          "tab": { "offset": [-120, 80] },
+          "select": { "offset": [-120, 60], "scale": 0.8 },
+          "round": { "offset": [-120, 80], "scale": 0.8 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      }
+    }
+  },
+  "Orphie": {
+    "data": {
+      "TwoBanksOfTheRiver": { "tab": "19ccda9d", "select": "036afa32", "round": "9f18d234" }
+    },
+    "config": {
+      "TwoBanksOfTheRiver": {
+        "M6": {
+          "tab": { "offset": [60, 80], "scale": 0.66, "rotation": 30 },
+          "select": { "offset": [90, 80], "scale": 0.9, "rotation": 20 },
+          "round": { "offset": [90, 110], "scale": 0.77, "rotation": 20 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      }
+    }
+  },
+  "PanYinhu": {
+    "data": {
+      "HundredFlavors": { "tab": "46795a4a", "select": "ee0f018a", "round": "89d8b30e" },
+      "CulinaryJewel": { "tab": "e2fe2a89", "select": "15b9c5ac", "round": "03b8a6b3" }
+    },
+    "config": {
+      "HundredFlavors": {
+        "M6": {
+          "tab": { "offset": [190, 150] },
+          "select": { "offset": [270, 122], "scale": 0.9 },
+          "round": { "offset": [180, 150] }
+        },
+        "M3": {
+          "inherit": true
+        }
+      },
+      "CulinaryJewel": {
+        "M6": {
+          "tab": { "offset": [190, 150] },
+          "select": { "offset": [270, 122], "scale": 0.9 },
+          "round": { "offset": [180, 150] }
+        },
+        "M3": {
+          "inherit": true
+        }
+      }
+    }
+  },
+  "Phoenix": {
+    "data": {
+      "UndyingBlessing": { "tab": "35ac8a9c", "select": "0ee3ca2b", "round": "24d1b230" },
+      "TheIllnessCalledLife": { "tab": "5a7797c1", "select": "c4794fb8", "round": "2e6975cf" },
+      "DaydreamComplex": { "tab": "5a7797c1", "select": "66729123", "round": "2e6975cf" }
+    },
+    "config": {
+      "UndyingBlessing": {
+        "M6": {
+          "tab": { "offset": [-118, 270], "rotation": -65 },
+          "select": { "offset": [-158, 150], "scale": 0.63, "rotation": -44 },
+          "round": { "offset": [-210, 250], "scale": 0.68, "rotation": -44 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      },
+      "TheIllnessCalledLife": {
+        "M6": {
+          "tab": { "offset": [-118, 270], "rotation": -65 },
+          "select": { "offset": [-158, 150], "scale": 0.63, "rotation": -44 },
+          "round": { "offset": [-210, 250], "scale": 0.68, "rotation": -44 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      },
+      "DaydreamComplex": {
+        "M6": {
+          "tab": { "offset": [-118, 270], "rotation": -65 },
+          "select": { "offset": [-158, 150], "scale": 0.63, "rotation": -44 },
+          "round": { "offset": [-210, 250], "scale": 0.68, "rotation": -44 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      }
+    }
+  },
+  "Piper": {
+    "data": {
+      "LazySpeed": { "tab": "5aef8344", "select": "613545a0", "round": "027ddb95" }
+    },
+    "config": {
+      "LazySpeed": {
+        "M6": {
+          "tab": { "offset": [100, -40], "scale": 0.55, "rotation": -30 },
+          "select": { "offset": [100, -50], "scale": 0.62, "rotation": -30 },
+          "round": { "offset": [100, -20], "scale": 0.55, "rotation": -30 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      }
+    }
+  },
+  "Promeia": {
+    "data": {
+      "ShroudedInFrost": { "tab": "369964bc", "select": "337bf52a", "round": "aa9a32c9" }
+    },
+    "config": {
+      "ShroudedInFrost": {
+        "M6": {
+          "tab": { "offset": [410, 210], "rotation": 10 },
+          "select": { "offset": [370, 300], "scale": 0.75, "rotation": 30 },
+          "round": { "offset": [310, 330], "rotation": 30 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      }
+    }
+  },
+  "Pulchra": {
+    "data": {
+      "RestForAWearyTail": { "tab": "a1c3c4ac", "select": "d92ae487", "round": "237caec9" }
+    },
+    "config": {
+      "RestForAWearyTail": {
+        "M6": {
+          "tab": { "offset": [180, 55], "scale": 0.4 },
+          "select": { "offset": [350, 0], "scale": 0.62 },
+          "round": { "offset": [310, 82], "scale": 0.54 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      }
+    }
+  },
+  "Pyrois": {
+    "data": {
+      "DawnsGuardian": { "tab": "75ee595e", "select": "8108a7b1", "round": "fa1116e4" }
+    },
+    "config": {
+      "DawnsGuardian": {
+        "M6": {
+          "tab": { "offset": [-350, 180], "scale": 0.5, "rotation": -30 },
+          "select": { "offset": [-420, 0], "scale": 0.61 },
+          "round": { "offset": [-420, 30], "scale": 0.55 }
+        },
+        "M3": {
+          "inherit": true
+        },
+        "M6Belle": {
+          "extra": true,
+          "tab": { "offset": [0, 30], "scale": 0.6 },
+          "select": { "offset": [0, -5] },
+          "round": { "offset": [0, 48], "scale": 0.6 }
+        },
+        "M3Belle": {
+          "extra": true,
+          "inherit": true
+        },
+        "M6Wise": {
+          "extra": true,
+          "tab": { "offset": [20, 35], "scale": 0.6 },
+          "select": { "offset": [20, -5] },
+          "round": { "offset": [20, 48], "scale": 0.6 }
+        },
+        "M3Wise": {
+          "extra": true,
+          "inherit": true
+        }
+      }
+    }
+  },
+  "Qingyi": {
+    "data": {
+      "ClarityPeaceAndJoy": { "tab": "6a4daa3a", "select": "567dfad8", "round": "c15c0321" }
+    },
+    "config": {
+      "ClarityPeaceAndJoy": {
+        "M6": {
+          "tab": { "offset": [110, 20], "scale": 0.5 },
+          "select": { "offset": [150, 0] },
+          "round": { "offset": [120, 55], "scale": 0.6 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      }
+    }
+  },
+  "Remielle": {
+    "data": {
+      "FeatheredMurmurs": { "tab": "f9736e2a", "select": "389f3c5f", "round": "9411f320" },
+      "SeashadePasSeul": { "tab": "217abe7b", "select": "4c468c78", "round": "fa502f0c" },
+      "MoonlightWhispers": { "tab": "613bd6ab", "select": "033d8649", "round": "ee92981a" },
+      "MoonlightWhispersVeil": { "tab": "f1eeaad6", "select": "488c2e84", "round": "1ff8e74e" }
+    },
+    "config": {
+      "FeatheredMurmurs": {
+        "M6": {
+          "tab": { "offset": [-10, 155], "scale": 0.8, "rotation": -20 },
+          "select": { "offset": [25, 65], "scale": 0.8, "rotation": -10 },
+          "round": { "offset": [-10, 155], "scale": 0.8, "rotation": -10 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      },
+      "SeashadePasSeul": {
+        "M6": {
+          "tab": { "offset": [-10, 155], "scale": 0.8, "rotation": -20 },
+          "select": { "offset": [25, 65], "scale": 0.8, "rotation": -10 },
+          "round": { "offset": [-10, 155], "scale": 0.8, "rotation": -10 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      },
+      "MoonlightWhispers": {
+        "M6": {
+          "tab": { "offset": [-10, 155], "scale": 0.8, "rotation": -20 },
+          "select": { "offset": [25, 65], "scale": 0.8, "rotation": -10 },
+          "round": { "offset": [-10, 155], "scale": 0.8, "rotation": -10 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      },
+      "MoonlightWhispersVeil": {
+        "M6": {
+          "tab": { "offset": [-10, 155], "scale": 0.8, "rotation": -20 },
+          "select": { "offset": [25, 65], "scale": 0.8, "rotation": -10 },
+          "round": { "offset": [-10, 155], "scale": 0.8, "rotation": -10 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      }
+    }
+  },
+  "Rina": {
+    "data": {
+      "HeadMaidsPerfection": { "tab": "c9a1ebb6", "select": "d090ee99", "round": "d619b889" }
+    },
+    "config": {
+      "HeadMaidsPerfection": {
+        "M6": {
+          "tab": { "offset": [190, 80], "scale": 0.6 },
+          "select": { "offset": [260, 10] },
+          "round": { "offset": [190, 100], "scale": 0.6 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      }
+    }
+  },
+  "Robin": {
+    "data": {
+      "FeatherlightHarmony": { "tab": "26d1c3fe", "select": "ddc0a9f5", "round": "70c01f29" },
+      "CosmicBeat": { "tab": "7b437bab", "select": "8100ba0b", "round": "????????" }
+    },
+    "config": {
+      "FeatherlightHarmony": {
+        "M6": {
+          "tab": { "offset": [-370, 50], "scale": 0.75 },
+          "select": { "offset": [-320, 140], "scale": 0.8, "rotation": -15 },
+          "round": { "offset": [-380, 80], "scale": 0.8 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      },
+      "CosmicBeat": {
+        "M6": {
+          "tab": { "offset": [-370, 50], "scale": 0.75 },
+          "select": { "offset": [-320, 140], "scale": 0.8, "rotation": -15 },
+          "round": { "offset": [-380, 80], "scale": 0.8 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      }
+    }
+  },
+  "Roxy": {
+    "data": {
+      "MidnightCraft": { "tab": "ecc1074a", "select": "b150fbba", "round": "cd277d63" }
+    },
+    "config": {
+      "MidnightCraft": {
+        "M6": {
+          "tab": { "offset": [-200, 82], "rotation": -8 },
+          "select": { "offset": [-200, 64], "rotation": -8 },
+          "round": { "offset": [-210, 130], "scale": 0.66, "rotation": -8 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      }
+    }
+  },
+  "SAnby": {
+    "data": {
+      "SilverSoldier": { "tab": "5b73ab49", "select": "af83bf1f", "round": "87aaa68a" }
+    },
+    "config": {
+      "SilverSoldier": {
+        "M6": {
+          "tab": { "offset": [-20, 60], "scale": 0.55, "rotation": 100 },
+          "select": { "offset": [-40, 20], "rotation": 110 },
+          "round": { "offset": [-30, 80], "scale": 0.6, "rotation": 100 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      }
+    }
+  },
+  "SBilly": {
+    "data": {
+      "StarlightArmaments": { "tab": "671b64a2", "select": "012eacab", "round": "fdbfdf6b" }
+    },
+    "config": {
+      "StarlightArmaments": {
+        "M6": {
+          "tab": { "offset": [140, 160], "scale": 0.82 },
+          "select": { "offset": [160, 85], "scale": 0.88 },
+          "round": { "offset": [120, 160], "scale": 0.8 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      }
+    }
+  },
+  "Seed": {
+    "data": {
+      "FlowerInBloom": { "tab": "5088013d", "select": "3f544258", "round": "c0f2225f" }
+    },
+    "config": {
+      "FlowerInBloom": {
+        "M6": {
+          "tab": { "offset": [190, 98], "scale": 0.6 },
+          "select": { "offset": [200, 180], "scale": 1, "rotation": 20 },
+          "round": { "offset": [190, 98] }
+        },
+        "M3": {
+          "inherit": true
+        }
+      }
+    }
+  },
+  "Seth": {
+    "data": {
+      "IncorruptibleHeart": { "tab": "870cd37c", "select": "e3a538c6", "round": "4e60c93f" }
+    },
+    "config": {
+      "IncorruptibleHeart": {
+        "M6": {
+          "tab": { "offset": [-40, 105], "scale": 0.6, "rotation": -30 },
+          "select": { "offset": [-40, 80], "scale": 0.72, "rotation": -30 },
+          "round": { "offset": [-50, 120], "scale": 0.6, "rotation": -30 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      }
+    }
+  },
+  "Severian": {
+    "data": {
+      "PunishingEdge": { "tab": "20fc69ef", "select": "9b2089d0", "round": "9e89af8c" },
+      "SolemnlyImpeccable": { "tab": "76cc7a53", "select": "c920d099", "round": "cc1bcc8d" }
+    },
+    "config": {
+      "PunishingEdge": {
+        "M6": {
+          "tab": { "offset": [200, 405], "scale": 0.9, "rotation": 40 },
+          "select": { "offset": [260, 380], "scale": 1, "rotation": 40 },
+          "round": { "offset": [200, 410], "scale": 0.9, "rotation": 40 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      },
+      "SolemnlyImpeccable": {
+        "M6": {
+          "tab": { "offset": [200, 405], "scale": 0.9, "rotation": 40 },
+          "select": { "offset": [260, 380], "scale": 1, "rotation": 40 },
+          "round": { "offset": [200, 410], "scale": 0.9, "rotation": 40 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      }
+    }
+  },
+  "Shunguang": {
+    "data": {
+      "ClouddriftIllumination": { "tab": "8a4c7132", "select": "1d3d3a23", "round": "2dfa0ed0" },
+      "TouchOfDawnlight": { "tab": "64f20e30", "select": "11998cfc", "round": "2ca53475" }
+    },
+    "config": {
+      "ClouddriftIllumination": {
+        "M6": {
+          "tab": { "offset": [-130, 205], "scale": 0.6, "rotation": -45 },
+          "select": { "offset": [-230, 160], "scale": 0.8, "rotation": -20 },
+          "round": { "offset": [-180, 240], "rotation": -30 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      },
+      "TouchOfDawnlight": {
+        "M6": {
+          "tab": { "offset": [-130, 205], "scale": 0.6, "rotation": -45 },
+          "select": { "offset": [-230, 160], "scale": 0.8, "rotation": -20 },
+          "round": { "offset": [-180, 240], "rotation": -30 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      }
+    }
+  },
+  "Sigrid": {
+    "data": {
+      "LegendOfTheSkyIsland": { "tab": "f579fe69", "select": "e6d9bfd3", "round": "9d760250" },
+      "MajesticWavechaser": { "tab": "f250d985", "select": "cdf1ed1d", "round": "59ade3bf" }
+    },
+    "config": {
+      "LegendOfTheSkyIsland": {
+        "M6": {
+          "tab": { "offset": [150, 172], "scale": 0.8, "rotation": 10 },
+          "select": { "offset": [220, 112], "scale": 1, "rotation": 10 },
+          "round": { "offset": [134, 172], "scale": 0.8, "rotation": 10 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      },
+      "MajesticWavechaser": {
+        "M6": {
+          "tab": { "offset": [150, 172], "scale": 0.8, "rotation": 10 },
+          "select": { "offset": [220, 112], "scale": 1, "rotation": 10 },
+          "round": { "offset": [134, 172], "scale": 0.8, "rotation": 10 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      }
+    }
+  },
+  "Soldier11": {
+    "data": {
+      "EliteSoldier": { "tab": "728f0f41", "select": "08853ee2", "round": "3b44d8b4" }
+    },
+    "config": {
+      "EliteSoldier": {
+        "M6": {
+          "tab": { "offset": [130, 100], "scale": 0.6, "rotation": 10 },
+          "select": { "offset": [180, 40] },
+          "round": { "offset": [150, 100], "scale": 0.6 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      }
+    }
+  },
+  "Soukaku": {
+    "data": {
+      "DanceOfAzureIce": { "tab": "fcc2aca0", "select": "a5e7028e", "round": "f78fd4ac" }
+    },
+    "config": {
+      "DanceOfAzureIce": {
+        "M6": {
+          "tab": { "offset": [-170, -30], "scale": 0.5, "rotation": 180 },
+          "select": { "offset": [-270, -20], "rotation": 180 },
+          "round": { "offset": [-220, 10], "scale": 0.6, "rotation": 180 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      }
+    }
+  },
+  "Sunbringer": {
+    "data": {
+      "VestigesOfDawn": { "tab": "8eb0249e", "select": "cd5ec45d", "round": "f52fc265" },
+      "MoonlitPromenade": { "tab": "09bab0d6", "select": "8d3e3d8e", "round": "????????" }
+    },
+    "config": {
+      "VestigesOfDawn": {
+        "M6": {
+          "tab": { "offset": [-380, 0], "scale": 0.8 },
+          "select": { "offset": [-360, -180], "scale": 0.8, "rotation": 20 },
+          "round": { "offset": [-420, 35], "scale": 0.88 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      },
+      "MoonlitPromenade": {
+        "M6": {
+          "tab": { "offset": [-380, 0], "scale": 0.8 },
+          "select": { "offset": [-360, -180], "scale": 0.8, "rotation": 20 },
+          "round": { "offset": [-420, 35], "scale": 0.88 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      }
+    }
+  },
+  "Sunna": {
+    "data": {
+      "DreamsOnLoop": { "tab": "d90b8fb8", "select": "f1edb9c3", "round": "dc932323" },
+      "AfternoonTeaBreak": { "tab": "b338a781", "select": "51d6bb11", "round": "cd2d9aba" },
+      "DelusionsInBusiness": { "tab": "0e7e7833", "select": "fa26f011", "round": "dfd044df" }
+    },
+    "config": {
+      "DreamsOnLoop": {
+        "M6": {
+          "tab": { "offset": [-80, 100], "scale": 0.66 },
+          "select": { "offset": [-80, 40] },
+          "round": { "offset": [-120, 110], "scale": 0.66 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      },
+      "AfternoonTeaBreak": {
+        "M6": {
+          "tab": { "offset": [-80, 100], "scale": 0.66 },
+          "select": { "offset": [-80, 40] },
+          "round": { "offset": [-120, 110], "scale": 0.66 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      },
+      "DelusionsInBusiness": {
+        "M6": {
+          "tab": { "offset": [-80, 100], "scale": 0.66 },
+          "select": { "offset": [-80, 40] },
+          "round": { "offset": [-120, 110], "scale": 0.66 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      }
+    }
+  },
+  "Trigger": {
+    "data": {
+      "GazeIntoTheLight": { "tab": "7d4b7bd0", "select": "7c87a91d", "round": "8f4ba37c" }
+    },
+    "config": {
+      "GazeIntoTheLight": {
+        "M6": {
+          "tab": { "offset": [100, 90], "scale": 0.55 },
+          "select": { "offset": [100, 100], "scale": 0.8, "rotation": 30 },
+          "round": { "offset": [80, 160], "scale": 0.66, "rotation": 30 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      }
+    }
+  },
+  "Velina": {
+    "data": {
+      "ElegantSilverCascade": { "tab": "5e7e9657", "select": "60b653bf", "round": "4a84b837" },
+      "ShadeOfLeisure": { "tab": "fbe42396", "select": "8d0ac27d", "round": "080c1659" }
+    },
+    "config": {
+      "ElegantSilverCascade": {
+        "M6": {
+          "tab": { "offset": [-150, 230], "scale": 1 },
+          "select": { "offset": [-150, 130], "scale": 1 },
+          "round": { "offset": [-150, 230], "scale": 0.95 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      },
+      "ShadeOfLeisure": {
+        "M6": {
+          "tab": { "offset": [-150, 230], "scale": 1 },
+          "select": { "offset": [-150, 130], "scale": 1 },
+          "round": { "offset": [-150, 230], "scale": 0.95 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      }
+    }
+  },
+  "Vivian": {
+    "data": {
+      "FlutteringViolet": { "tab": "c4c45127", "select": "af7488a8", "round": "f334587a" },
+      "IrisOfTheShore": { "tab": "84e06de0", "select": "ec21351f", "round": "c88f9303" }
+    },
+    "config": {
+      "FlutteringViolet": {
+        "M6": {
+          "tab": { "offset": [-110, 70] },
+          "select": { "offset": [-120, 20], "scale": 0.85 },
+          "round": { "offset": [-120, 90] }
+        },
+        "M3": {
+          "inherit": true
+        }
+      },
+      "IrisOfTheShore": {
+        "M6": {
+          "tab": { "offset": [-110, 70] },
+          "select": { "offset": [-120, 20], "scale": 0.85 },
+          "round": { "offset": [-120, 90] }
+        },
+        "M3": {
+          "inherit": true
+        }
+      }
+    }
+  },
+  "Yanagi": {
+    "data": {
+      "FlowingMoonshade": { "tab": "7d098af3", "select": "dbc0f937", "round": "c4dafc3a" }
+    },
+    "config": {
+      "FlowingMoonshade": {
+        "M6": {
+          "tab": { "offset": [180, 60], "scale": 0.5, "rotation": 2 },
+          "select": { "offset": [250, 30] },
+          "round": { "offset": [180, 80], "scale": 0.55 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      }
+    }
+  },
+  "Yidhari": {
+    "data": {
+      "StreamOfConsciousness": { "tab": "76d31c13", "select": "6e7f941d", "round": "9e794c67" }
+    },
+    "config": {
+      "StreamOfConsciousness": {
+        "M6": {
+          "tab": { "offset": [210, 30], "rotation": -20 },
+          "select": { "offset": [240, 166], "scale": 0.9, "rotation": 20 },
+          "round": { "offset": [280, 40], "rotation": -20 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      }
+    }
+  },
+  "Yixuan": {
+    "data": {
+      "SummitOfClouds": { "tab": "e8b15d3f", "select": "f0542b34", "round": "e79910aa" },
+      "TrailsOfInk": { "tab": "0fa88007", "select": "c691d56d", "round": "bd1f1f5e" }
+    },
+    "config": {
+      "SummitOfClouds": {
+        "M6": {
+          "tab": { "offset": [10, 100], "scale": 0.5, "rotation": -60 },
+          "select": { "offset": [-80, 90], "rotation": -20 },
+          "round": { "offset": [-110, 105], "scale": 0.6 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      },
+      "TrailsOfInk": {
+        "M6": {
+          "tab": { "offset": [10, 100], "scale": 0.5, "rotation": -60 },
+          "select": { "offset": [-80, 90], "rotation": -20 },
+          "round": { "offset": [-110, 105], "scale": 0.6 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      }
+    }
+  },
+  "Yuzuha": {
+    "data": {
+      "TanukiUnderTheShade": { "tab": "8c042e95", "select": "5a87c216", "round": "c164248c" },
+      "TanukiInBroadDaylight": { "tab": "a4340446", "select": "ba9a27b0", "round": "af2880ae" }
+    },
+    "config": {
+      "TanukiUnderTheShade": {
+        "M6": {
+          "tab": { "offset": [50, -50], "scale": 0.6 },
+          "select": { "offset": [80, -64], "scale": 0.78, "rotation": 20 },
+          "round": { "offset": [100, -50] }
+        },
+        "M3": {
+          "inherit": true
+        }
+      },
+      "TanukiInBroadDaylight": {
+        "M6": {
+          "tab": { "offset": [50, -50], "scale": 0.6 },
+          "select": { "offset": [80, -64], "scale": 0.78, "rotation": 20 },
+          "round": { "offset": [100, -50] }
+        },
+        "M3": {
+          "inherit": true
+        }
+      }
+    }
+  },
+  "Zhao": {
+    "data": {
+      "CuddlyExecutor": { "tab": "f8d54341", "select": "6104019e", "round": "90e4971d" }
+    },
+    "config": {
+      "CuddlyExecutor": {
+        "M6": {
+          "tab": { "offset": [32, -50], "scale": 0.48, "rotation": 25 },
+          "select": { "offset": [0, 8], "scale": 0.58 },
+          "round": { "offset": [20, -10], "scale": 0.5 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      }
+    }
+  },
+  "ZhuYuan": {
+    "data": {
+      "SuppressorOfEvil": { "tab": "01ef757f", "select": "4f01ccaa", "round": "8c95e4d6" }
+    },
+    "config": {
+      "SuppressorOfEvil": {
+        "M6": {
+          "tab": { "offset": [120, 20], "scale": 0.55 },
+          "select": { "offset": [180, -70], "scale": 0.75, "rotation": -10 },
+          "round": { "offset": [140, 30], "scale": 0.6 }
+        },
+        "M3": {
+          "inherit": true
+        }
+      }
+    }
+  }
 }

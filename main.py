@@ -24,7 +24,10 @@ os.makedirs(config.EXPORT_DIR, exist_ok=True)
 masks.generate()
 
 # collect required agents
-agents_to_process = agent_data.collect()
+(agents_to_process, agents_with_extras) = agent_data.collect()
+
+print("agents with extras ")
+pprint.pp(agents_with_extras)
 
 #
 #pprint.pp(agents_to_process)

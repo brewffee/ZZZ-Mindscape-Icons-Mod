@@ -2,7 +2,8 @@ import os.path
 
 import config
 
-VALID_TYPES = {"tab", "select", "round", "portrait"}
+VALID_TYPES = { "tab", "select", "round", "portrait" }
+DEFAULT_SETTINGS = { "offset": [0, 0], "scale": 0.7, "rotation": 0 }
 
 # --------------------------------------------------------------
 

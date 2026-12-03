@@ -1,10 +1,11 @@
 import os
 import json
+from copy import deepcopy
 
 from config import FILTER_EXCLUDE, AGENTS, SOURCE_DIR, DATA_FILE, VARIANTS
-from validate import VALID_TYPES
+from validate import VALID_TYPES, DEFAULT_SETTINGS
 
-# todo: is passing an extra variant despite not having a valid base variant
+
 # --------------------------------------------------------------
 
 def collect() -> list[dict]:
@@ -96,7 +97,7 @@ def validate_skin(agent: str, skin: str, index: int, resources: dict, skin_confi
     skin_valid = True
 
     # hash type validation
-    for resource, hash_value in resources.items():
+    for [resource, _] in resources.items():
         if resource not in VALID_TYPES:
             print(
                 f"[{agent}/{skin}] Unknown resource '{resource}'! Accepted "
@@ -106,10 +107,28 @@ def validate_skin(agent: str, skin: str, index: int, resources: dict, skin_confi
 
     entries = []
     invalid_entries = 0
+    resolved_variants = []
+    previous_config = None
+
+    # inheritance
+    for [variant, variant_config] in skin_config.items():
+        resolved_config = resolve_variant_config(
+            agent, skin, variant, variant_config, previous_config
+        )
+
+        if resolved_config is None:
+            invalid_entries += 1
+            previous_config = None
+            continue
+
+        resolved_variants.append((variant, resolved_config))
+        previous_config = resolved_config
+
     extra_variants = []
     has_valid_base_variant = False
 
-    for [variant, variant_config] in skin_config.items():
+    # reg variants
+    for [variant, variant_config] in resolved_variants:
         if variant_config.get("extra", False):
             extra_variants.append((variant, variant_config))
             continue
@@ -124,6 +143,7 @@ def validate_skin(agent: str, skin: str, index: int, resources: dict, skin_confi
             entries.append(entry)
             has_valid_base_variant = True
 
+    # before processing extras todo:
     if not has_valid_base_variant:
         if extra_variants:
             print(
@@ -160,7 +180,7 @@ def validate_variant(agent: str, skin: str, index: int, variant: str, variant_co
         return None
 
     resource_config = {
-        r: settings for r, settings in variant_config.items() if r != "extra"
+        r: settings for r, settings in variant_config.items() if r not in ("extra", "inherit")
     }
 
     if not validate_resources(agent, skin, variant, resource_config, resources):
@@ -212,6 +232,68 @@ def validate_resources(agent: str, skin: str, variant: str, resource_config: dic
     return valid
 
 
+def resolve_variant_config(agent: str, skin: str, variant: str, variant_config: dict, previous_config: dict | None) -> dict | None:
+    is_extra = variant_config.get("extra", False)
+    inherit_variant = variant_config.get("inherit", False)
+
+    # variant level
+    if inherit_variant:
+        if previous_config is None:
+            print(
+                f"[{agent}/{skin}/{variant}] Cannot inherit from the previous "
+                "variant because no valid previous configuration exists!"
+            )
+            return None
+
+        resolved_config = { r: deepcopy(config) for r, config in previous_config.items() if r != "extra" }
+    else:
+        resolved_config = {}
+
+    for resource, settings in variant_config.items():
+        if resource in ("extra", "inherit"):
+            continue
+
+        # resource level
+        if settings.get("inherit", False):
+            if previous_config is None or resource not in previous_config:
+                print(
+                    f"[{agent}/{skin}/{variant}/{resource}] Cannot inherit "
+                    "this resource because it doesn't exist in the "
+                    "previous variant!"
+                )
+                return None
+
+            resolved_settings = deepcopy(previous_config[resource])
+        elif inherit_variant and resource in resolved_config:
+            resolved_settings = deepcopy(resolved_config[resource])
+        else:
+            resolved_settings = deepcopy(DEFAULT_SETTINGS)
+
+        # prop level
+        for setting, value in settings.items():
+            if setting == "inherit":
+                continue
+
+            if value == "inherit":
+                if (previous_config is None or resource not in previous_config or setting not in previous_config[resource]):
+                    print(
+                        f"[{agent}/{skin}/{variant}/{resource}/{setting}] "
+                        "Cannot inherit this setting because it doesn't "
+                        "exist in the previous variant!"
+                    )
+                    return None
+
+                resolved_settings[setting] = deepcopy(previous_config[resource][setting])
+            else:
+                resolved_settings[setting] = value
+
+        resolved_config[resource] = resolved_settings
+
+    resolved_config["extra"] = is_extra
+
+    return resolved_config
+
+
 def get_source_path(agent: str, skin: str, variant: str, index: int) -> str:
     # default skin (0) doesn't use a skin name in the source file
     source_names = (
@@ -230,4 +312,5 @@ def get_source_path(agent: str, skin: str, variant: str, index: int) -> str:
     return os.path.join(source_dir, source_names[0])
 
 # todo: handle fallbacks: data.variant_fallback and data.skin_fallback?
-
+# todo: i kind of hate reading logs lets just summary error at the end
+#   collect error msgs will also need custom logger util fuuuck

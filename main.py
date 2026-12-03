@@ -26,6 +26,10 @@ masks.generate()
 # collect required agents
 agents_to_process = agent_data.collect()
 
+#
+#pprint.pp(agents_to_process)
+
+
 # Generate mindscape textures
 textures.generate(agents_to_process, config.EXPORT_DIR)
 

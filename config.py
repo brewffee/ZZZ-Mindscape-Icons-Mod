@@ -47,7 +47,7 @@ RESOURCE_TYPES: list[str] = ["select", "tab", "round"]
 
 # The keybind used for switching between variants. If there are no additional
 # variants, this field can also be left blank.
-VARIANT_KEYBIND: str = "ctrl space"
+VARIANT_KEYBIND: str = "no_shift ctrl space"
 
 # todo write description
 EXTRA_VARIANT_KEYBIND: str = "ctrl shift space"

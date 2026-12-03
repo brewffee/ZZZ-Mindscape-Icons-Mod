@@ -27,12 +27,12 @@
       "EnergeticIdol": {
         "M6": {
           "tab": { "offset": [0, 40], "scale": 0.7, "rotation": 0 },
-          "select": { "offset": [0, 0], "scale": 0.7, "rotation": 0 },
+          "select": { "offset": [12, 0], "scale": 0.7, "rotation": 11 },
           "round": { "offset": [0, 70], "scale": 0.6, "rotation": 0 }
         },
         "M3": {
           "tab": { "offset": [0, 40], "scale": 0.7, "rotation": 0 },
-          "select": { "offset": [0, 0], "scale": 0.7, "rotation": 0 },
+          "select": { "offset": [132, 0], "scale": 0.7, "rotation": -23 },
           "round": { "offset": [0, 70], "scale": 0.6, "rotation": 0 }
         }
       },
@@ -44,7 +44,7 @@
         },
         "M3": {
           "tab": { "offset": [0, 40], "scale": 0.7, "rotation": 0 },
-          "select": { "offset": [0, 0], "scale": 0.7, "rotation": 0 },
+           "select": { "offset": [132, 0], "scale": 0.7, "rotation": -23 },
           "round": { "offset": [0, 70], "scale": 0.6, "rotation": 0 }
         },
         "Extra": {
@@ -52,6 +52,47 @@
           "tab": { "offset": [0, 40], "scale": 0.7, "rotation": 0 },
           "select": { "offset": [0, 0], "scale": 0.7, "rotation": 0 },
           "round": { "offset": [0, 70], "scale": 0.6, "rotation": 0 }
+        }
+      }
+    }
+  },
+  "Pyrois": {
+    "data": {
+      "DawnsGuardian": { "tab": "75ee595e", "select": "8108a7b1", "round": "fa1116e4" }
+    },
+    "config": {
+      "DawnsGuardian": {
+        "M6": {
+          "tab": { "offset": [-350, 180], "scale": 0.5, "rotation": -30 },
+          "select": { "offset": [-420, 0], "scale": 0.61 },
+          "round": { "offset": [-420, 30], "scale": 0.55 }
+        },
+        "M3": {
+          "tab": { "offset": "inherit", "scale": "inherit", "rotation": "inherit" },
+          "select": { "offset": "inherit", "scale": "inherit", "rotation": "inherit" },
+          "round": { "offset": "inherit", "scale": "inherit", "rotation": "inherit" }
+        },
+        "M6Belle": {
+          "extra": true,
+          "tab": { "offset": [0, 30], "scale": 0.6 },
+          "select": { "offset": [0, -5], "scale": 0.7 },
+          "round": { "offset": [0, 48], "scale": 0.6 }
+        },
+        "M3Belle": {
+          "extra": true,
+          "tab": { "inherit": true },
+          "select": { "inherit": true },
+          "round": { "inherit": true }
+        },
+        "M6Wise": {
+          "extra": true,
+          "tab": { "offset": [20, 35], "scale": 0.6 },
+          "select": { "offset": [20, -5], "scale": 0.7 },
+          "round": { "offset": [20, 48], "scale": 0.6 }
+        },
+        "M3Wise": {
+          "extra": true,
+          "inherit": true
         }
       }
     }

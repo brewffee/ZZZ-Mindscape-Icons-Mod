@@ -88,7 +88,7 @@ def generate(entries: list[dict], dest: str) -> None:
     print("Generating textures...")
     print("")
 
-    for entry in entries:
+    for [i, entry] in enumerate(entries):
         agent = entry["agent"]
         skin = entry["skin"]
         index = entry["index"]
@@ -115,8 +115,8 @@ def generate(entries: list[dict], dest: str) -> None:
             )
 
             print(
-                f"[{agent}/{skin}/{variant}] Generating image resource "
-                f"'{resource_type}' "
+                f"[{agent}/{skin}/{variant}] ({i+1}/{len(entries)}) Generating "
+                f"image resource '{resource_type}' "
                 "({ "
                 f"offset: {offset}, "
                 f"scale: {scale}, "

@@ -143,7 +143,7 @@ def validate_skin(agent: str, skin: str, index: int, resources: dict, skin_confi
             entries.append(entry)
             has_valid_base_variant = True
 
-    # before processing extras todo:
+    # before processing extras
     if not has_valid_base_variant:
         if extra_variants:
             print(

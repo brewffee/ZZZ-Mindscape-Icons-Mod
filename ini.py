@@ -72,20 +72,20 @@ def create_constants(entries: list[dict]) -> str:
 
         indexes = { type: i for (i, type) in enumerate(RESOURCE_TYPES) }
 
-        if "Select" in RESOURCE_TYPES:
-            select_toggle = create_toggle("Select", SKIN_KEYBINDS[indexes["Select"]])
+        if "select" in RESOURCE_TYPES:
+            select_toggle = create_toggle("Select", SKIN_KEYBINDS[indexes["select"]])
             constants_section += select_toggle[0]
 
-        if "Tab" in RESOURCE_TYPES:
-            tab_toggle = create_toggle("Tab", SKIN_KEYBINDS[indexes["Tab"]])
+        if "tab" in RESOURCE_TYPES:
+            tab_toggle = create_toggle("Tab", SKIN_KEYBINDS[indexes["tab"]])
             constants_section += tab_toggle[0]
 
-        if "Round" in RESOURCE_TYPES:
-            round_toggle = create_toggle("Round", SKIN_KEYBINDS[indexes["Round"]])
+        if "round" in RESOURCE_TYPES:
+            round_toggle = create_toggle("Round", SKIN_KEYBINDS[indexes["round"]])
             constants_section += round_toggle[0]
 
-        if "Portrait" in RESOURCE_TYPES:
-            portrait_toggle = create_toggle("Portrait", SKIN_KEYBINDS[indexes["Portrait"]])
+        if "portrait" in RESOURCE_TYPES:
+            portrait_toggle = create_toggle("Portrait", SKIN_KEYBINDS[indexes["portrait"]])
             constants_section += portrait_toggle[0]
 
     # keybind section for variants

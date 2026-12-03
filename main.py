@@ -29,16 +29,15 @@ agents_to_process = agent_data.collect()
 #
 #pprint.pp(agents_to_process)
 
-
 # Generate mindscape textures
-textures.generate(agents_to_process, config.EXPORT_DIR)
+if not config.INI_ONLY:
+    textures.generate(agents_to_process, config.EXPORT_DIR)
 
+# todo: in all honesty i completely forgot wtf i wanted to do with that
 #validate.post_check(agents_to_process)
 
 # Generate INI file
 ini.write_config(agents_to_process)
-
-#pprint.pp(agents_to_process)
 
 # Export to ZIP
 #export()

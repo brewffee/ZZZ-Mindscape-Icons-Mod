@@ -39,7 +39,9 @@ CLEAN_EXPORTS: bool = False
 #   SPLIT_INI: bool = False
 
 # todo: ini only mode
-#   INI_ONLY: bool = False
+# If the generator should skip texture generation and only create the
+# configuration file
+INI_ONLY: bool = False
 
 # A list of resource types to generate. Valid options can be "select", "tab",
 # "round", or "portrait".

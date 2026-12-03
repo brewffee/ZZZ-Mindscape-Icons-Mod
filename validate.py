@@ -33,8 +33,7 @@ def pre_check():
         print("Cannot resolve error automatically, aborting...")
         exit(1)
 
-    # todo: ini only check
-    if not config.SOURCE_DIR: # and not config.INI_ONLY
+    if not config.SOURCE_DIR and not config.INI_ONLY:
         print(
             "No source directories specified! Please supply at least one "
             "directory to the `SOURCE_DIRS` list in `config.py`!"

@@ -513,12 +513,28 @@
     {
       "select": { "hash": "cd5ec45d", "offset": [8, -65], "scale": 0.55, "rotation": 90.0 },
       "tab": { "hash": "8eb0249e", "offset": [-40, 20], "scale": 0.325, "rotation": 0.0 },
-      "round": { "hash": "f52fc265", "offset": [-35, 0], "scale": 0.35, "rotation": 0.0 }
+      "round": { "hash": "f52fc265", "offset": [-370, 50], "scale": 0.8, "rotation": 0.0 }
     },
     {
       "select": { "hash": "8d3e3d8e", "offset": [8, -65], "scale": 0.55, "rotation": 90.0 },
       "tab": { "hash": "09bab0d6", "offset": [-40, 20], "scale": 0.325, "rotation": 0.0 },
-      "round": { "hash": "789ab840", "offset": [0, 0], "scale": 1.0, "rotation": 0.0 }
+      "round": { "hash": "789ab840", "offset": [-370, 50], "scale": 0.8, "rotation": 0.0 }
+    }
+  ],
+  "SunbringerDracaene": [
+    {
+      "round": { "hash": "8b704275", "offset": [-130, 30], "scale": 1.0, "rotation": 90.0 }
+    },
+    {
+      "round": { "hash": "fc933ebc", "offset": [-130, 30], "scale": 1.0, "rotation": 90.0 }
+    }
+  ],
+  "SunbringerLindverne": [
+    {
+      "round": { "hash": "cb7cbb79", "offset": [-173, -74], "scale": 0.8, "rotation": 226.0 }
+    },
+    {
+      "round": { "hash": "086b9b44", "offset": [-173, -74], "scale": 0.8, "rotation": 226.0 }
     }
   ],
   "Sunna": [

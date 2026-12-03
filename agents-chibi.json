@@ -521,6 +521,22 @@
       "round": { "hash": "789ab840", "offset": [0, 0], "scale": 1.42, "rotation": 0.0 }
     }
   ],
+  "SunbringerDracaene": [
+    {
+      "round": { "hash": "8b704275", "offset": [0, 0], "scale": 1.42, "rotation": 0.0 }
+    },
+    {
+      "round": { "hash": "fc933ebc", "offset": [0, 0], "scale": 1.42, "rotation": 0.0 }
+    }
+  ],
+  "SunbringerLindverne": [
+    {
+      "round": { "hash": "cb7cbb79", "offset": [0, 0], "scale": 1.42, "rotation": 0.0 }
+    },
+    {
+      "round": { "hash": "086b9b44", "offset": [0, 0], "scale": 1.42, "rotation": 0.0 }
+    }
+  ],
   "Sunna": [
     {
       "tab": { "hash": "d90b8fb8", "offset": [0, 0], "scale": 2.2, "rotation": 0.0 },

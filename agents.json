@@ -417,6 +417,11 @@
       "select": { "hash": "ddc0a9f5", "offset": [-295, 0], "scale": 0.75, "rotation": 0.0 },
       "tab": { "hash": "26d1c3fe", "offset": [-329, 15], "scale": 0.7, "rotation": 0.0 },
       "round": { "hash": "70c01f29", "offset": [-300, 90], "scale": 0.6, "rotation": 0.0 }
+    },
+    {
+      "select": { "hash": "ddc0a9f5", "offset": [-295, 0], "scale": 0.75, "rotation": 0.0 },
+      "tab": { "hash": "26d1c3fe", "offset": [-329, 15], "scale": 0.7, "rotation": 0.0 },
+      "round": { "hash": "00000000", "offset": [-300, 90], "scale": 0.6, "rotation": 0.0 }
     }
   ],
   "Roxy": [
@@ -459,6 +464,11 @@
       "select": { "hash": "9b2089d0", "offset": [300, 200], "scale": 0.79, "rotation": 19.0 },
       "tab": { "hash": "20fc69ef", "offset": [167, 268], "scale": 0.6, "rotation": 38.245 },
       "round": { "hash": "9e89af8c", "offset": [263, 189], "scale": 0.61, "rotation": 13.303 }
+    },
+    {
+      "tab": { "hash": "76cc7a53", "offset": [167, 268], "scale": 0.6, "rotation": 38.245 },
+      "select": { "hash": "c920d099", "offset": [300, 200], "scale": 0.79, "rotation": 19.0 },
+      "round": { "hash": "cc1bcc8d", "offset": [263, 189], "scale": 0.61, "rotation": 13.303 }
     }
   ],
   "Shunguang": [
@@ -504,6 +514,11 @@
       "select": { "hash": "cd5ec45d", "offset": [8, -65], "scale": 0.55, "rotation": 90.0 },
       "tab": { "hash": "8eb0249e", "offset": [-40, 20], "scale": 0.325, "rotation": 0.0 },
       "round": { "hash": "f52fc265", "offset": [-35, 0], "scale": 0.35, "rotation": 0.0 }
+    },
+    {
+      "select": { "hash": "8d3e3d8e", "offset": [8, -65], "scale": 0.55, "rotation": 90.0 },
+      "tab": { "hash": "09bab0d6", "offset": [-40, 20], "scale": 0.325, "rotation": 0.0 },
+      "round": { "hash": "789ab840", "offset": [0, 0], "scale": 1.0, "rotation": 0.0 }
     }
   ],
   "Sunna": [

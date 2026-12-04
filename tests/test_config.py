@@ -39,6 +39,7 @@ class ConfigTests(unittest.TestCase):
             ("SOURCE_DIRS", ["sources/M6", "other/M6"]),
             ("CLEAN_EXPORTS", 1), ("SEPARATE_INIS", "false"),
             ("BACKUP_FILES", 1),
+            ("PREVIEW_BAR", 1), ("PREVIEW_BAR", "true"),
             ("CONTRAST_MULTIPLIER", True), ("SATURATION_MULTIPLIER", float("inf")),
             ("SATURATION_MULTIPLIER", -1), ("FALLBACK_MODE", "unknown"),
             ("CONTRAST_MULTIPLIER", 10 ** 1000),
@@ -102,6 +103,7 @@ class ConfigTests(unittest.TestCase):
         settings.pop("IMAGE_UPSCALER")
         settings.pop("AUTO_APPLY_DRAFT_CHANGES")
         settings.pop("BACKUP_FILES")
+        settings.pop("PREVIEW_BAR")
         path = self.root / "config.json"
         path.write_text(json.dumps(settings), encoding="utf-8")
         before = path.read_bytes()

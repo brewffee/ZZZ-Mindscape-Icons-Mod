@@ -26,6 +26,7 @@ class Settings(TypedDict):
     SEPARATE_INIS: bool
     AUTO_APPLY_DRAFT_CHANGES: bool
     BACKUP_FILES: bool
+    PREVIEW_BAR: bool
     CONTRAST_MULTIPLIER: float
     SATURATION_MULTIPLIER: float
     IMAGE_UPSCALER: Upscaler
@@ -42,6 +43,7 @@ DEFAULTS: Settings = {
     "SEPARATE_INIS": True,
     "AUTO_APPLY_DRAFT_CHANGES": False,
     "BACKUP_FILES": True,
+    "PREVIEW_BAR": False,
     "CONTRAST_MULTIPLIER": 1.0,
     "SATURATION_MULTIPLIER": 1.2,
     "IMAGE_UPSCALER": "pillow",
@@ -106,6 +108,7 @@ def validate_settings(value: object, root: Path = ROOT) -> Settings:
         raise ValueError("CUR_AGENT must be an agent name or null.")
     for key in (
         "CLEAN_EXPORTS", "SEPARATE_INIS", "AUTO_APPLY_DRAFT_CHANGES", "BACKUP_FILES",
+        "PREVIEW_BAR",
     ):
         if type(value[key]) is not bool:
             raise ValueError(f"{key} must be true or false.")
@@ -179,7 +182,7 @@ def load_config(root: Path = ROOT) -> Settings:
             if "BACKUP_FILES" in value:
                 raise ValueError("Use only BACKUP_FILES; remove the old BACKUP_JSON_FILES setting.")
             value["BACKUP_FILES"] = value.pop("BACKUP_JSON_FILES")
-        for key in ("IMAGE_UPSCALER", "AUTO_APPLY_DRAFT_CHANGES", "BACKUP_FILES"):
+        for key in ("IMAGE_UPSCALER", "AUTO_APPLY_DRAFT_CHANGES", "BACKUP_FILES", "PREVIEW_BAR"):
             if key not in value:
                 value[key] = DEFAULTS[key]
     return validate_settings(value, root)

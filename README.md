@@ -79,6 +79,10 @@ automatically whenever the editor would otherwise ask whether to apply them.
 `BACKUP_FILES` controls backups of all replaced files, including artwork, and is
 enabled by default. Backups go into a `backup` subfolder beside each original file.
 
+Enable `PREVIEW_BAR` to show a dark, semi-transparent bar at the bottom of both
+Select previews, like the game's agent selection screen. It is off by default
+and never appears in exported images.
+
 For sharper enlargements of small anime artwork, optionally install
 `python -m pip install -r requirements-upscaler.txt` and choose
 `IMAGE_UPSCALER: realesrgan` in **Edit Config**. This uses Real-ESRGAN's 4x anime

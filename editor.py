@@ -584,8 +584,11 @@ class Editor:
         slider = self.sliders[name]
         low, high = float(slider.cget("from")), float(slider.cget("to"))
         self.loading = True
-        slider.configure(from_=min(low, number), to=max(high, number))
-        slider.set(number)
+        if name in ("x", "y"):
+            slider.set(min(max(number, low), high))
+        else:
+            slider.configure(from_=min(low, number), to=max(high, number))
+            slider.set(number)
         self.loading = False
         self.update_title()
         self.schedule_preview()
@@ -603,9 +606,6 @@ class Editor:
                        if is_chibi(self.variant.get())
                        else "\nShared across mask types. Transform is shared across M3/M6 variants.")
                 )
-                for name in ("x", "y"):
-                    bound = max(self.image.size) * 2
-                    self.sliders[name].configure(from_=-bound, to=bound)
             except USER_ERRORS as exc:
                 self.source_info.set(str(exc))
         self.update_flip_buttons()
@@ -671,13 +671,21 @@ class Editor:
             result = Image.alpha_composite(checkerboard(result.size), result)
             width, height = max(self.canvas.winfo_width(), 400), max(self.canvas.winfo_height(), 200)
             self.photos.clear()
+            show_bar = kind == "select" and self.draft.settings["PREVIEW_BAR"]
             for index, image in enumerate((overlay, result)):
                 image = image.transpose(Image.Transpose.FLIP_TOP_BOTTOM)
+                if show_bar:
+                    bar_height = min(75, image.height)
+                    bar = Image.new("RGBA", (image.width, bar_height), (0, 0, 0, 204))
+                    image.alpha_composite(bar, (0, image.height - bar_height))
                 image.thumbnail((max(width // 2 - 20, 1), max(height - 45, 1)), Image.Resampling.LANCZOS)
                 photo = ImageTk.PhotoImage(image)
                 self.photos.append(photo)
                 x = width * (index * 2 + 1) // 4
-                self.canvas.create_text(x, 15, text=("Mask overlay" if index == 0 else "Exact clipped output"), fill="white")
+                label = "Mask overlay" if index == 0 else (
+                    "Clipped output + preview bar" if show_bar else "Exact clipped output"
+                )
+                self.canvas.create_text(x, 15, text=label, fill="white")
                 self.canvas.create_image(x, height // 2 + 15, image=photo)
             self.preview_text.set(
                 f"Output {result.width} x {result.height} px. Previews are vertically flipped for display only."
@@ -1002,6 +1010,7 @@ class ConfigDialog:
             "SEPARATE_INIS": "Separate Select / Tab / Round INIs",
             "AUTO_APPLY_DRAFT_CHANGES": "Apply edited mask fields to the draft without prompting",
             "BACKUP_FILES": "Back up replaced files in a backup subfolder beside each original",
+            "PREVIEW_BAR": "Toggles a preview UI bar used in ZZZ's agent select",
             "CONTRAST_MULTIPLIER": "Contrast: 1 unchanged, 0 flat",
             "SATURATION_MULTIPLIER": "Saturation: 1 unchanged, 0 grayscale",
             "IMAGE_UPSCALER": "Enlargement: Pillow or Real-ESRGAN anime (NVIDIA GPU)",

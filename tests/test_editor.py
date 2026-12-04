@@ -390,6 +390,22 @@ class DraftTests(unittest.TestCase):
             editor.variables[key].get.return_value = value
         return editor
 
+    def test_typed_offset_beyond_slider_range_is_preserved(self):
+        editor = self.editor()
+        editor.loading = False
+        editor.variables["x"].get.return_value = "1500"
+        slider = Mock()
+        slider.cget.side_effect = lambda option: {"from": -1000, "to": 1000}[option]
+        editor.sliders = {"x": slider}
+        editor.update_title = Mock()
+        editor.schedule_preview = Mock()
+
+        editor.input_changed("x")
+
+        slider.set.assert_called_once_with(1000)
+        slider.configure.assert_not_called()
+        self.assertEqual(editor.variables["x"].get(), "1500")
+
     def test_editor_apply_warns_and_updates_invalid_hash_field(self):
         editor = self.editor()
         editor.running = False
@@ -712,6 +728,50 @@ class DraftTests(unittest.TestCase):
         editor.error = Mock()
         return editor
 
+    def test_preview_bar_only_darkens_bottom_75_pixels_of_both_select_previews(self):
+        editor = self.artwork_editor()
+        editor.image = Image.new("RGBA", (512, 500), "white")
+        editor.entry = Mock(return_value={**entry(), "scale": 1.0})
+        editor.masks = {}
+        editor.dimming = Mock()
+        editor.dimming.get.return_value = 0.5
+        editor.canvas = Mock()
+        editor.canvas.winfo_width.return_value = 1100
+        editor.canvas.winfo_height.return_value = 600
+        editor.preview_text = Mock()
+        editor.photos = []
+        original = editor.image.tobytes()
+
+        for kind in ("select", "tab", "round"):
+            with self.subTest(kind=kind):
+                editor.current = ("Alice", 0, kind)
+                previews = []
+                for enabled in (False, True):
+                    self.draft.settings["PREVIEW_BAR"] = enabled
+                    with patch("editor.ImageTk.PhotoImage", side_effect=lambda image: image.copy()):
+                        editor.preview()
+                    previews.append(list(editor.photos))
+                self.assertEqual(len(previews[0]), 2)
+                self.assertEqual(len(previews[1]), 2)
+                for before, after in zip(*previews):
+                    self.assertEqual(before.size, after.size)
+                    if kind != "select":
+                        self.assertEqual(before.tobytes(), after.tobytes())
+                        continue
+                    cutoff = before.height - 75
+                    self.assertEqual(
+                        before.crop((0, 0, before.width, cutoff)).tobytes(),
+                        after.crop((0, 0, after.width, cutoff)).tobytes(),
+                    )
+                    for y in range(cutoff, before.height):
+                        for x in range(before.width):
+                            r, g, b, a = before.getpixel((x, y))
+                            self.assertEqual(
+                                after.getpixel((x, y)),
+                                (round(r * 0.2), round(g * 0.2), round(b * 0.2), a),
+                            )
+        self.assertEqual(editor.image.tobytes(), original)
+
     def test_editor_import_flips_by_default_without_orientation_prompt(self):
         editor = self.artwork_editor()
         path = self.root / "import.png"
@@ -936,10 +996,12 @@ class DraftTests(unittest.TestCase):
 
     def test_config_apply_saves_immediately_and_close_does_not_prompt(self):
         dialog = self.config_dialog()
+        dialog.variables["PREVIEW_BAR"].get.return_value = True
         with patch("editor.messagebox.showerror") as error:
             dialog.apply()
         error.assert_not_called()
         self.assertEqual(Draft(self.root).settings["MOD_VERSION"], "4.0")
+        self.assertTrue(Draft(self.root).settings["PREVIEW_BAR"])
         self.assertFalse(self.draft.dirty)
         dialog.window.destroy.assert_called_once()
         with patch("editor.messagebox.askyesnocancel") as prompt:

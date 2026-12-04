@@ -511,12 +511,12 @@
   ],
   "Sunbringer": [
     {
-      "select": { "hash": "cd5ec45d", "offset": [8, -65], "scale": 0.55, "rotation": 90.0 },
+      "select": { "hash": "cd5ec45d", "offset": [20, -95], "scale": 0.525, "rotation": 108.0 },
       "tab": { "hash": "8eb0249e", "offset": [-40, 20], "scale": 0.325, "rotation": 0.0 },
       "round": { "hash": "f52fc265", "offset": [-370, 50], "scale": 0.8, "rotation": 0.0 }
     },
     {
-      "select": { "hash": "8d3e3d8e", "offset": [8, -65], "scale": 0.55, "rotation": 90.0 },
+      "select": { "hash": "8d3e3d8e", "offset": [20, -95], "scale": 0.525, "rotation": 108.0 },
       "tab": { "hash": "09bab0d6", "offset": [-40, 20], "scale": 0.325, "rotation": 0.0 },
       "round": { "hash": "789ab840", "offset": [-370, 50], "scale": 0.8, "rotation": 0.0 }
     }

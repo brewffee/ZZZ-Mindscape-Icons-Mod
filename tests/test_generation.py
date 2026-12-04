@@ -31,6 +31,22 @@ class PipelineTests(unittest.TestCase):
             cwd=self.root.parent, capture_output=True, text=True, timeout=45,
         )
 
+    def test_preview_bar_does_not_change_exported_images_or_inis(self):
+        outputs = []
+        for enabled in (False, True):
+            draft = Draft(self.root)
+            draft.settings["PREVIEW_BAR"] = enabled
+            draft.save()
+            result = self.run_pipeline()
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            mod = self.root / "export" / "Mindscape Icons"
+            outputs.append({
+                path.relative_to(mod): path.read_bytes()
+                for path in mod.rglob("*") if path.is_file()
+            })
+        self.assertTrue(outputs[0])
+        self.assertEqual(outputs[0], outputs[1])
+
     def test_ini_headers_match_output_masks_and_variant_count(self):
         kinds = ("Select", "Tab", "Round")
         for separate in (True, False):

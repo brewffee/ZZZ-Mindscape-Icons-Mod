@@ -8,6 +8,7 @@
   "SEPARATE_INIS": true,
   "AUTO_APPLY_DRAFT_CHANGES": true,
   "BACKUP_FILES": true,
+  "PREVIEW_BAR": true,
   "CONTRAST_MULTIPLIER": 1.0,
   "SATURATION_MULTIPLIER": 1.2,
   "IMAGE_UPSCALER": "realesrgan",

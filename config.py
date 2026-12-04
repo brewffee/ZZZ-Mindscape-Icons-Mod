@@ -11,11 +11,11 @@ REPO_URL: str = "https://github.com/brewffee/ZZZ-Mindscape-Icons-Mod"
 # A list of agent names to process or skip, will resolve to the agent objects
 # provided in the agents.json file. Leave this value empty and FILTER_EXCLUDE
 # set to True to process all agents.
-AGENTS: list[str] = []
+AGENTS: list[str] = ["Aria"]
 
 # If the filter should exclude (True) or only include (False) the agents
 # specified in the AGENTS list
-FILTER_EXCLUDE: bool = True
+FILTER_EXCLUDE: bool = False
 
 # todo write description
 DATA_FILE: str = "agents.json"
@@ -31,7 +31,7 @@ VARIANTS: list[str] = ["M6", "M3"]
 EXPORT_DIR: str = "export"
 
 # Should the export directory be cleaned before generation?
-CLEAN_EXPORTS: bool = False
+CLEAN_EXPORTS: bool = True
 
 # todo:
 #   I VERY MUCH NEED TO DO THIS RIGHT NOW
@@ -69,3 +69,18 @@ SKIN_KEYBINDS: list[str] = [
     "ctrl alt shift 3",         # enable/disable round icons
     "ctrl alt shift 4",         # enable/disable portrait icons
 ]
+
+#todo: not relevant to conf but ill put it here since i open this the most
+#   some agents have zones where their icons will just get fucked and cropped out
+#   once i look more into creating a potential gui for this, will need
+#   figure out where EVERY agent's safe zones are (this is going to fucking suck)
+#   i hate you hoyo
+
+# todo: just remembered for portrait implementation i have to store
+#   the dimensions for every agent's portrait. fuck.
+#   oh and i have to store the safe zones for that too
+#   for 800 different situations.
+#   .
+#   .
+#   .
+#   fuck

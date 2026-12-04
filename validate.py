@@ -5,6 +5,17 @@ import config
 VALID_TYPES = { "tab", "select", "round", "portrait" }
 DEFAULT_SETTINGS = { "offset": [0, 0], "scale": 0.7, "rotation": 0 }
 
+# todo: trying to figure out if the default settings is okay
+#   if an agent for some godforsaken reason is perfectly fine at
+#   default settings (looking at you aria), their config would just
+#   look like this
+#   "select": {  },
+#   thats weird as fuck looking. i dont like that.
+#   ommission is also genuinely just not an option since ommission
+#   means the resource doesnt exist for that skin. whatever
+#   maybe i can just "default": true.
+#   it's four twenty in the am and i'm overthinking
+
 # --------------------------------------------------------------
 
 def pre_check():

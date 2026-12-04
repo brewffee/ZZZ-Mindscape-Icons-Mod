@@ -2,7 +2,8 @@ import os
 import json
 from copy import deepcopy
 
-from config import FILTER_EXCLUDE, AGENTS, SOURCE_DIR, DATA_FILE, VARIANTS
+from config import FILTER_EXCLUDE, AGENTS, SOURCE_DIR, DATA_FILE, VARIANTS, \
+    VARIANT_FALLBACK, SKIN_FALLBACK
 from validate import VALID_TYPES, DEFAULT_SETTINGS
 
 # --------------------------------------------------------------
@@ -81,17 +82,21 @@ def validate_agent(agent: str, agent_info: dict) -> tuple[list[dict], int]:
             )
             invalid_entries += 1
 
+    previous_skins = []
+
     for [i, (skin, resources)] in enumerate(skin_data.items()):
         skin_entries, invalid = validate_skin(
-            agent, skin, i, resources, skin_config.get(skin)
+            agent, skin, i, resources, skin_config.get(skin), previous_skins
         )
         entries.extend(skin_entries)
         invalid_entries += invalid
 
+        previous_skins.append((skin, i))
+
     return (entries, invalid_entries)
 
 
-def validate_skin(agent: str, skin: str, index: int, resources: dict, skin_config: dict) -> tuple[list[dict], int]:
+def validate_skin(agent: str, skin: str, index: int, resources: dict, skin_config: dict, previous_skins: list[tuple[str, int]]) -> tuple[list[dict], int]:
     if skin_config is None:
         print(
             f"[{agent}/{skin}] No configuration exists for this skin! Did you "
@@ -100,6 +105,7 @@ def validate_skin(agent: str, skin: str, index: int, resources: dict, skin_confi
         return [], 1
 
     skin_valid = True
+    variant_names = list(skin_config)
 
     # hash type validation
     for [resource, _] in resources.items():
@@ -139,7 +145,8 @@ def validate_skin(agent: str, skin: str, index: int, resources: dict, skin_confi
             continue
 
         entry = validate_variant(
-            agent, skin, index, variant, variant_config, resources, skin_valid
+            agent, skin, index, variant, variant_config,
+            resources, skin_valid, variant_names, previous_skins
         )
 
         if entry is None:
@@ -163,8 +170,10 @@ def validate_skin(agent: str, skin: str, index: int, resources: dict, skin_confi
     # code duping but this is easier to do im(humble)o
     for [variant, variant_config] in extra_variants:
         entry = validate_variant(
-            agent, skin, index, variant, variant_config, resources, skin_valid
+            agent, skin, index, variant, variant_config,
+            resources, skin_valid, variant_names, previous_skins
         )
+
 
         if entry is None: invalid_entries += 1
         else: entries.append(entry)
@@ -172,7 +181,8 @@ def validate_skin(agent: str, skin: str, index: int, resources: dict, skin_confi
     return (entries, invalid_entries)
 
 
-def validate_variant(agent: str, skin: str, index: int, variant: str, variant_config: dict, resources: dict, skin_valid: bool) -> dict | None:
+# todo: these are getting long as fuck, may introduce typed objects to handle common shit
+def validate_variant(agent: str, skin: str, index: int, variant: str, variant_config: dict, resources: dict, skin_valid: bool, variant_names: list[str], previous_skins: list[tuple[str, int]]) -> dict | None:
     is_extra = variant_config.get("extra", False)
 
     #todo
@@ -194,13 +204,15 @@ def validate_variant(agent: str, skin: str, index: int, variant: str, variant_co
     if not skin_valid:
         return None
 
-    source_path = get_source_path(agent, skin, variant, index)
+    source_path = resolve_source_path(
+        agent, skin, index, variant, variant_names, previous_skins
+    )
 
-    if not os.path.isfile(source_path):
+    if source_path is None:
         print(
-            f"[{agent}/{skin}/{variant}] Couldn't find a source file for skin "
-            f"'{skin}'! Make sure the file '{source_path}' is present! "
-            f"Skipping this entry..."
+            f"[{agent}/{skin}/{variant}] Couldn't find a source file for "
+            f"skin '{skin}'! Make sure the file for this variant exists "
+            f"inside '{SOURCE_DIR}/{variant}'. Skipping this entry..."
         )
         return None
 
@@ -316,6 +328,44 @@ def get_source_path(agent: str, skin: str, variant: str, index: int) -> str:
 
     return os.path.join(source_dir, source_names[0])
 
-# todo: handle fallbacks: data.variant_fallback and data.skin_fallback?
+def resolve_source_path(agent: str, skin: str, index: int, variant: str, vairant_names: list[str], previous_skins: list[tuple[str, int]]) -> str | None:
+    source_path = get_source_path(agent, skin, variant, index)
+
+    if os.path.isfile(source_path):
+        return source_path
+
+    # variant fallback, uses first source
+    if VARIANT_FALLBACK:
+        for fallback in vairant_names:
+            if fallback == variant: continue
+
+            fallback_path = get_source_path(agent, skin, fallback, index)
+
+            if os.path.isfile(fallback_path):
+                print(
+                    f"[{agent}/{skin}/{variant}] No source file for this "
+                    f"variant! Falling back to '{fallback}' instead..."
+                )
+                return fallback_path
+
+    # skin fallback, uses previous valid*** source
+    if SKIN_FALLBACK:
+        # when designing the system for this in notepad, i did not stop and think
+        # that i should probably place the index first like a normal person
+        # now i am in too deep and do not want to look back (5 minute fix). Enjoy
+        # the reverse fori loop (it's better than my for for for if for loop (you could call it a "four" loop!!))
+        for [fallback, i] in reversed(previous_skins):
+            fallback_path = get_source_path(agent, fallback, variant, i)
+
+            if os.path.isfile(fallback_path):
+                print(
+                    f"[{agent}/{skin}/{variant}] No source file for this "
+                    f"skin! Falling back to '{fallback}' instead..."
+                )
+                return fallback_path
+
+    return None
+
+
 # todo: i kind of hate reading logs lets just summary error at the end
 #   collect error msgs will also need custom logger util fuuuck

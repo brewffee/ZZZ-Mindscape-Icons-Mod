@@ -13,6 +13,7 @@ def pre_check():
         config.MOD_NAME = "MyMod"
 
     if not bool(config.MOD_VERSION):
+        print("No mod version provided! Falling back to a default value...")
         config.MOD_VERSION = "1.0.0"
 
     if not config.FILTER_EXCLUDE and not config.AGENTS:
@@ -38,7 +39,7 @@ def pre_check():
             "No source directories specified! Please supply at least one "
             "directory to the `SOURCE_DIRS` list in `config.py`!"
         )
-        print("Cannot resolve error automatically, aborting...")
+        print("Nothing left to do, aborting...")
         exit(1)
 
     if not config.VARIANTS:
@@ -47,7 +48,7 @@ def pre_check():
             "inside of `SORUCE_DIR`, and that it is added to the `VARIANTS` "
             "list in `config.py`!"
         )
-        print("Cannot resolve error automatically, aborting...")
+        print("Nothing left to do, aborting...")
         exit(1)
 
     if len(config.VARIANTS) != len(set(config.VARIANTS)):
@@ -64,7 +65,7 @@ def pre_check():
             "No export directory specified! Please provide a valid export "
             "directory in `config.py`!"
         )
-        print("Cannot resolve error automatically, aborting...")
+        print("Nothing left to do, aborting...")
         exit(1)
     else:
         # test access to dir
@@ -87,7 +88,7 @@ def pre_check():
             "at least one value specified, or that the name is typed correctly."
             f"Accepted resource types are:  {', '.join(VALID_TYPES)}."
         )
-        print("Cannot resolve error automatically, aborting...")
+        print("Nothing left to do, aborting...")
         exit(1)
 
     invalid_types = set(config.RESOURCE_TYPES) - VALID_TYPES

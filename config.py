@@ -36,10 +36,10 @@ CLEAN_EXPORTS: bool = False
 # todo:
 #   I VERY MUCH NEED TO DO THIS RIGHT NOW
 #   fall back to default variant if variant is missing?
-#   VARIANT_FALLBACK: bool = True
+VARIANT_FALLBACK: bool = True
 #   .
 #   fall back to default skin if skin is missing?
-#   SKIN_FALLBACK: bool = True
+SKIN_FALLBACK: bool = True
 
 # todo: not very important, will do last
 #   Should the INI file be split into multiple files by icon type?

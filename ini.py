@@ -1,10 +1,11 @@
 import os
 from textwrap import dedent, wrap
 
-from config import AUTHOR, CONTACT, MOD_NAME, MOD_VERSION, REPO_URL, \
-    RESOURCE_TYPES, SKIN_KEYBINDS, VARIANT_KEYBIND, VARIANTS, \
+from config import (
+    AUTHOR, CONTACT, MOD_NAME, MOD_VERSION, REPO_URL,
+    RESOURCE_TYPES, SKIN_KEYBINDS, VARIANT_KEYBIND, VARIANTS,
     EXTRA_VARIANT_KEYBIND, EXPORT_DIR
-
+)
 
 def create_header():
     text = f"{MOD_NAME} v{MOD_VERSION}"

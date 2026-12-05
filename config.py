@@ -11,11 +11,11 @@ REPO_URL: str = "https://github.com/brewffee/ZZZ-Mindscape-Icons-Mod"
 # A list of agent names to process or skip, will resolve to the agent objects
 # provided in the agents.json file. Leave this value empty and FILTER_EXCLUDE
 # set to True to process all agents.
-AGENTS: list[str] = ["Aria"]
+AGENTS: list[str] = []
 
 # If the filter should exclude (True) or only include (False) the agents
 # specified in the AGENTS list
-FILTER_EXCLUDE: bool = False
+FILTER_EXCLUDE: bool = True
 
 # todo write description
 DATA_FILE: str = "agents.json"
@@ -23,7 +23,7 @@ DATA_FILE: str = "agents.json"
 # todo: i can do better
 # Each variant uses a source directory named after the variant:
 # SOURCE_DIR / variant / <Agent><Skin>.png
-SOURCE_DIR: str = "sources_new"
+SOURCE_DIR: str = "sources"
 VARIANTS: list[str] = ["M6", "M3"]
 #todo: extra variants kind of work weird i prob want them to be this instead
 #   SOURCE_DIR / agent / agentskin.png

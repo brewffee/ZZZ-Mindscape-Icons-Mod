@@ -134,6 +134,12 @@ def create_constants(entries: list[dict]) -> str:
     return constants_section
 
 
+def get_resource_entry(entry: dict) -> dict:
+    while entry.get("copy", False):
+        entry = entry["copy_target"]
+
+    return entry
+
 def create_override(entries: list[dict]) -> str:
     agent_skins = {}
 
@@ -165,7 +171,10 @@ def create_override(entries: list[dict]) -> str:
         for resource_type in RESOURCE_TYPES:
             resource = resource_type.lower()
 
-            resource_entries = [e for e in skin_entries if resource in e["config"]]
+            resource_entries = [
+                e for e in skin_entries
+                if resource in e["data"] and resource in get_resource_entry(e)["config"]
+            ]
 
             if not resource_entries:
                 continue
@@ -186,9 +195,13 @@ def create_override(entries: list[dict]) -> str:
             if not extra_entries:
                 for [i, entry] in enumerate(normal_entries):
                     variant_index = VARIANTS.index(entry["variant"])
+
+                    resource_entry = get_resource_entry(entry)
+                    resource_skin_suffix = "" if resource_entry["index"] == 0 else resource_entry["skin"]
+
                     resource_name = (
-                        f"Resource{agent}{skin_suffix}"
-                        f"{entry['variant']}{resource_type.title()}"
+                        f"Resource{resource_entry['agent']}{resource_skin_suffix}"
+                        f"{resource_entry['variant']}{resource_type.title()}"
                     )
 
                     condition = "if" if i == 0 else "else if"
@@ -203,9 +216,13 @@ def create_override(entries: list[dict]) -> str:
 
                 for [i, entry] in enumerate(normal_entries):
                     variant_index = VARIANTS.index(entry["variant"])
+
+                    resource_entry = get_resource_entry(entry)
+                    resource_skin_suffix = "" if resource_entry["index"] == 0 else resource_entry["skin"]
+
                     resource_name = (
-                        f"Resource{agent}{skin_suffix}"
-                        f"{entry['variant']}{resource_type.title()}"
+                        f"Resource{resource_entry['agent']}{resource_skin_suffix}"
+                        f"{resource_entry['variant']}{resource_type.title()}"
                     )
 
                     condition = "if" if i == 0 else "else if"
@@ -234,6 +251,8 @@ def create_override(entries: list[dict]) -> str:
 
             # resource sections
             for entry in resource_entries:
+                if entry["copy"]: continue
+
                 resource_name = (
                     f"Resource{agent}{skin_suffix}"
                     f"{entry['variant']}{resource_type.title()}"

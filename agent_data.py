@@ -4,7 +4,9 @@ from copy import deepcopy
 
 from config import FILTER_EXCLUDE, AGENTS, SOURCE_DIR, DATA_FILE, VARIANTS, \
     VARIANT_FALLBACK, SKIN_FALLBACK
-from validate import VALID_TYPES, DEFAULT_SETTINGS
+
+from validate import VALID_TYPES, DEFAULT_SETTINGS, EXTRA_KEYS
+
 
 # --------------------------------------------------------------
 
@@ -71,6 +73,7 @@ def validate_agent(agent: str, agent_info: dict) -> tuple[list[dict], int]:
     entries = []
     invalid_entries = 0
     resolved_sources = {}
+    resolved_entries = {}
 
     # conf vs data match
     for skin in skin_config:
@@ -85,7 +88,7 @@ def validate_agent(agent: str, agent_info: dict) -> tuple[list[dict], int]:
     for [i, (skin, resources)] in enumerate(skin_data.items()):
         skin_entries, invalid = validate_skin(
             agent, skin, i, resources, skin_config.get(skin),
-            resolved_sources
+            resolved_sources, resolved_entries
         )
         entries.extend(skin_entries)
         invalid_entries += invalid
@@ -93,7 +96,7 @@ def validate_agent(agent: str, agent_info: dict) -> tuple[list[dict], int]:
     return (entries, invalid_entries)
 
 
-def validate_skin(agent: str, skin: str, index: int, resources: dict, skin_config: dict, resolved_sources: dict) -> tuple[list[dict], int]:
+def validate_skin(agent: str, skin: str, index: int, resources: dict, skin_config: dict, resolved_sources: dict, resolved_entries: dict) -> tuple[list[dict], int]:
     if skin_config is None:
         print(
             f"[{agent}/{skin}] No configuration exists for this skin! Did you "
@@ -143,7 +146,8 @@ def validate_skin(agent: str, skin: str, index: int, resources: dict, skin_confi
 
         entry = validate_variant(
             agent, skin, index, variant, variant_config,
-            resources, skin_valid, variant_names, resolved_sources
+            resources, skin_valid, variant_names, resolved_sources,
+            resolved_entries
         )
 
         if entry is None:
@@ -152,6 +156,7 @@ def validate_skin(agent: str, skin: str, index: int, resources: dict, skin_confi
             entries.append(entry)
             has_valid_base_variant = True
             resolved_sources.setdefault(skin, {})[variant] = entry["source"]
+            resolved_entries.setdefault(skin, {})[variant] = entry
 
     # before processing extras
     if not has_valid_base_variant:
@@ -169,7 +174,8 @@ def validate_skin(agent: str, skin: str, index: int, resources: dict, skin_confi
     for [variant, variant_config] in extra_variants:
         entry = validate_variant(
             agent, skin, index, variant, variant_config,
-            resources, skin_valid, variant_names, resolved_sources
+            resources, skin_valid, variant_names, resolved_sources,
+            resolved_entries
         )
 
         if entry is None:
@@ -177,15 +183,16 @@ def validate_skin(agent: str, skin: str, index: int, resources: dict, skin_confi
         else:
             entries.append(entry)
             resolved_sources.setdefault(skin, {})[variant] = entry["source"]
+            resolved_entries.setdefault(skin, {})[variant] = entry
 
     return (entries, invalid_entries)
 
 
 # todo: these are getting long as fuck, may introduce typed objects to handle common shit
-def validate_variant(agent: str, skin: str, index: int, variant: str, variant_config: dict, resources: dict, skin_valid: bool, variant_names: list[str], resolved_sources: dict) -> dict | None:
+def validate_variant(agent: str, skin: str, index: int, variant: str, variant_config: dict, resources: dict, skin_valid: bool, variant_names: list[str], resolved_sources: dict, resolved_entries: dict) -> dict | None:
     is_extra = variant_config.get("extra", False)
+    is_copy = variant_config.get("copy", False)
 
-    #todo
     if not is_extra and variant not in VARIANTS:
         print(
             f"[{agent}/{skin}/{variant}] Unknown base variant. Ensure the "
@@ -195,7 +202,7 @@ def validate_variant(agent: str, skin: str, index: int, variant: str, variant_co
         return None
 
     resource_config = {
-        r: settings for r, settings in variant_config.items() if r not in ("extra", "inherit")
+        r: settings for r, settings in variant_config.items() if r not in EXTRA_KEYS
     }
 
     if not validate_resources(agent, skin, variant, resource_config, resources):
@@ -203,6 +210,25 @@ def validate_variant(agent: str, skin: str, index: int, variant: str, variant_co
 
     if not skin_valid:
         return None
+
+    if is_copy:
+        copy_target = resolve_copy_target(agent, skin, variant, resolved_entries)
+
+        if copy_target is None:
+            return None
+
+        return {
+            "agent": agent,
+            "variant": variant,
+            "skin": skin,
+            "index": index,
+            "extra": is_extra,
+            "copy": True,
+            "copy_target": copy_target,
+            "data": resources,
+            "config": resource_config,
+            "source": copy_target["source"]
+        }
 
     source_path = resolve_source_path(
         agent, skin, index, variant, variant_names, resolved_sources
@@ -222,6 +248,8 @@ def validate_variant(agent: str, skin: str, index: int, variant: str, variant_co
         "skin": skin,
         "index": index,
         "extra": is_extra,
+        "copy": False,
+        "copy_target": None,
         "data": resources,
         "config": resource_config,
         "source": source_path,
@@ -251,6 +279,7 @@ def validate_resources(agent: str, skin: str, variant: str, resource_config: dic
 
 def resolve_variant_config(agent: str, skin: str, variant: str, variant_config: dict, previous_config: dict | None) -> dict | None:
     is_extra = variant_config.get("extra", False)
+    is_copy = variant_config.get("copy", False)
     inherit_variant = variant_config.get("inherit", False)
 
     # variant level
@@ -262,13 +291,12 @@ def resolve_variant_config(agent: str, skin: str, variant: str, variant_config: 
             )
             return None
 
-        resolved_config = { r: deepcopy(config) for r, config in previous_config.items() if r != "extra" }
+        resolved_config = { r: deepcopy(config) for r, config in previous_config.items() if r not in ("extra", "copy") }
     else:
         resolved_config = {}
 
-    for resource, settings in variant_config.items():
-        if resource in ("extra", "inherit"):
-            continue
+    for [resource, settings] in variant_config.items():
+        if resource in EXTRA_KEYS: continue
 
         # resource level
         if settings.get("inherit", False):
@@ -307,6 +335,7 @@ def resolve_variant_config(agent: str, skin: str, variant: str, variant_config: 
         resolved_config[resource] = resolved_settings
 
     resolved_config["extra"] = is_extra
+    resolved_config["copy"] = is_copy
 
     return resolved_config
 
@@ -359,6 +388,21 @@ def resolve_source_path(agent: str, skin: str, index: int, variant: str, vairant
                 )
                 return fallback_path
 
+    return None
+
+def resolve_copy_target(agent: str, skin: str, variant: str, resolved_entries: dict) -> dict | None:
+    previous_skins = list(resolved_entries.items())
+
+    for [_, variants] in reversed(previous_skins):
+        target = variants.get(variant)
+
+        if target is not None:
+            return target
+
+    print(
+        f"[{agent}/{skin}/{variant}] Cannot copy this variant because "
+        "no previous skin has a valid matching variant!"
+    )
     return None
 
 

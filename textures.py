@@ -25,16 +25,7 @@ RESOURCE_INFO = {
     }
 }
 
-def apply_mask(
-        size: tuple[int, int],
-        mask_path: str | Path,
-        image_path: str | Path,
-        output_path: str | Path,
-        image_offset: tuple[int, int] = (1, 1),
-        image_scale: float = 1.0,
-        image_rotation: float = 0.0,
-        final_size: Optional[tuple[int, int]] = None,
-) -> None:
+def apply_mask(size: tuple[int, int], mask_path: str | Path, image_path: str | Path, output_path: str | Path, image_offset: tuple[int, int] = (1, 1), image_scale: float = 1.0, image_rotation: float = 0.0, final_size: Optional[tuple[int, int]] = None) -> None:
     mask = Image.open(mask_path).convert("RGBA")
     image = Image.open(image_path).convert("RGBA")
 
@@ -88,7 +79,12 @@ def generate(entries: list[dict], dest: str) -> None:
     print("Generating textures...")
     print("")
 
-    for [i, entry] in enumerate(entries):
+    total = sum(1 for e in entries if not e["copy"] for r in RESOURCE_TYPES if r in e["config"])
+    generated = 0
+
+    for entry in entries:
+        if entry["copy"]: continue
+
         agent = entry["agent"]
         skin = entry["skin"]
         index = entry["index"]
@@ -101,13 +97,14 @@ def generate(entries: list[dict], dest: str) -> None:
 
         for resource_type in RESOURCE_TYPES:
             # not recommended but someone could totally do this if they wanted
-            if resource_type not in config:
-                continue
+            if resource_type not in config: continue
+
+            generated += 1
 
             info = RESOURCE_INFO[resource_type]
             settings = config[resource_type]
             offset = settings.get("offset", (0, 0))
-            scale = settings.get("scale", 1)
+            scale = settings.get("scale", 0.7)
             rotation = settings.get("rotation", 0)
 
             output_path = os.path.join(
@@ -115,7 +112,7 @@ def generate(entries: list[dict], dest: str) -> None:
             )
 
             print(
-                f"[{agent}/{skin}/{variant}] ({i+1}/{len(entries)}) Generating "
+                f"[{agent}/{skin}/{variant}] ({generated}/{total}) Generating "
                 f"image resource '{resource_type}' "
                 "({ "
                 f"offset: {offset}, "

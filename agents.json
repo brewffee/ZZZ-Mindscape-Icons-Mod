@@ -17,12 +17,10 @@
       },
       "SeaOfThyme": {
         "M6": {
-          "tab": { "offset": [-120, 100], "rotation": 30 },
-          "select": { "offset": [-70, 70], "scale": 0.82, "rotation": 10 },
-          "round": { "offset": [-55, 200], "scale": 0.8 }
+          "copy": true
         },
         "M3": {
-          "inherit": true
+          "copy": true
         }
       }
     }
@@ -71,7 +69,7 @@
       "EnergeticIdol": {
         "M6": {
           "tab": { "offset": [0, 40] },
-          "select": {  },
+          "select": { "default": true },
           "round": { "offset": [0, 70], "scale": 0.6 }
         },
         "M3": {
@@ -80,22 +78,18 @@
       },
       "CutenessLoading": {
         "M6": {
-          "tab": { "offset": [0, 40] },
-          "select": { "offset": [0, 0] },
-          "round": { "offset": [0, 70], "scale": 0.6 }
+          "copy": true
         },
         "M3": {
-          "inherit": true
+          "copy": true
         }
       },
       "DiscordantNote": {
         "M6": {
-          "tab": { "offset": [0, 40] },
-          "select": { "offset": [0, 0] },
-          "round": { "offset": [0, 70], "scale": 0.6 }
+          "copy": true
         },
         "M3": {
-          "inherit": true
+          "copy": true
         }
       }
     }
@@ -116,10 +110,10 @@
       },
       "DiscordantNote": {
         "M6": {
-          "round": { "offset": [0, 70], "scale": 0.6 }
+          "copy": true
         },
         "M3": {
-          "inherit": true
+          "copy": true
         }
       }
     }
@@ -142,12 +136,10 @@
       },
       "Chandelier": {
         "M6": {
-          "tab": { "offset": [80, 40], "scale": 0.5 },
-          "select": { "offset": [100, 20], "scale": 0.66 },
-          "round": { "offset": [100, 75], "scale": 0.55 }
+          "copy": true
         },
         "M3": {
-          "inherit": true
+          "copy": true
         }
       }
     }
@@ -323,12 +315,10 @@
       },
       "OnCampus": {
         "M6": {
-          "tab": { "offset": [110, 210], "scale": 0.55, "rotation": 40 },
-          "select": { "offset": [280, 40] },
-          "round": { "offset": [210, 210], "scale": 0.6, "rotation": 30 }
+          "copy": true
         },
         "M3": {
-          "inherit": true
+          "copy": true
         }
       }
     }
@@ -419,12 +409,10 @@
       },
       "NocturneOfLight": {
         "M6": {
-          "tab": { "offset": [260, 110], "scale": 0.6 },
-          "select": { "offset": [340, 30] },
-          "round": { "offset": [300, 140] }
+          "copy": true
         },
         "M3": {
-          "inherit": true
+          "copy": true
         }
       }
     }
@@ -515,12 +503,10 @@
       },
       "PrincessOnHoliday": {
         "M6": {
-          "tab": { "offset": [-40, 10], "scale": 0.66 },
-          "select": { "offset": [-20, -40] },
-          "round": { "offset": [-40, 20] }
+          "copy": true
         },
         "M3": {
-          "inherit": true
+          "copy": true
         }
       }
     }
@@ -560,12 +546,10 @@
       },
       "WhiteHeartSilhouette": {
         "M6": {
-          "tab": { "offset": [190, 140] },
-          "select": { "offset": [240, 110], "scale": 0.88 },
-          "round": { "offset": [210, 180], "scale": 0.77 }
+          "copy": true
         },
         "M3": {
-          "inherit": true
+          "copy": true
         }
       }
     }
@@ -588,12 +572,10 @@
       },
       "DignifiedBlossom": {
         "M6": {
-          "tab": { "offset": [50, 40], "scale": 0.55, "rotation": 10 },
-          "select": { "offset": [50, 86], "scale": 0.8, "rotation": 10 },
-          "round": { "offset": [65, 60], "scale": 0.6 }
+          "copy": true
         },
         "M3": {
-          "inherit": true
+          "copy": true
         }
       }
     }
@@ -617,22 +599,18 @@
       },
       "HeartfeltSupport": {
         "M6": {
-          "tab": { "offset": [-90, 100], "scale": 0.66 },
-          "select": { "offset": [-90, 100] },
-          "round": { "offset": [-80, 120], "scale": 0.6 }
+          "copy": true
         },
         "M3": {
-          "inherit": true
+          "copy": true
         }
       },
       "RhapsodysMuse": {
         "M6": {
-          "tab": { "offset": [-90, 100], "scale": 0.66 },
-          "select": { "offset": [-90, 100] },
-          "round": { "offset": [-80, 120], "scale": 0.6 }
+          "copy": true
         },
         "M3": {
-          "inherit": true
+          "copy": true
         }
       }
     }
@@ -672,12 +650,10 @@
       },
       "CunningCutie": {
         "M6": {
-          "tab": { "offset": [120, 90], "scale": 0.6 },
-          "select": { "offset": [160, 40], "scale": 0.72 },
-          "round": { "offset": [130, 110], "scale": 0.6 }
+          "copy": true
         },
         "M3": {
-          "inherit": true
+          "copy": true
         }
       }
     }
@@ -734,12 +710,10 @@
       },
       "CulinaryJewel": {
         "M6": {
-          "tab": { "offset": [190, 150] },
-          "select": { "offset": [270, 122], "scale": 0.9 },
-          "round": { "offset": [180, 150] }
+          "copy": true
         },
         "M3": {
-          "inherit": true
+          "copy": true
         }
       }
     }
@@ -763,22 +737,18 @@
       },
       "TheIllnessCalledLife": {
         "M6": {
-          "tab": { "offset": [-118, 270], "rotation": -65 },
-          "select": { "offset": [-158, 150], "scale": 0.63, "rotation": -44 },
-          "round": { "offset": [-210, 250], "scale": 0.68, "rotation": -44 }
+          "copy": true
         },
         "M3": {
-          "inherit": true
+          "copy": true
         }
       },
       "DaydreamComplex": {
         "M6": {
-          "tab": { "offset": [-118, 270], "rotation": -65 },
-          "select": { "offset": [-158, 150], "scale": 0.63, "rotation": -44 },
-          "round": { "offset": [-210, 250], "scale": 0.68, "rotation": -44 }
+          "copy": true
         },
         "M3": {
-          "inherit": true
+          "copy": true
         }
       }
     }
@@ -908,32 +878,26 @@
       },
       "SeashadePasSeul": {
         "M6": {
-          "tab": { "offset": [-10, 155], "scale": 0.8, "rotation": -20 },
-          "select": { "offset": [25, 65], "scale": 0.8, "rotation": -10 },
-          "round": { "offset": [-10, 155], "scale": 0.8, "rotation": -10 }
+          "copy": true
         },
         "M3": {
-          "inherit": true
+          "copy": true
         }
       },
       "MoonlightWhispers": {
         "M6": {
-          "tab": { "offset": [-10, 155], "scale": 0.8, "rotation": -20 },
-          "select": { "offset": [25, 65], "scale": 0.8, "rotation": -10 },
-          "round": { "offset": [-10, 155], "scale": 0.8, "rotation": -10 }
+          "copy": true
         },
         "M3": {
-          "inherit": true
+          "copy": true
         }
       },
       "MoonlightWhispersVeil": {
         "M6": {
-          "tab": { "offset": [-10, 155], "scale": 0.8, "rotation": -20 },
-          "select": { "offset": [25, 65], "scale": 0.8, "rotation": -10 },
-          "round": { "offset": [-10, 155], "scale": 0.8, "rotation": -10 }
+          "copy": true
         },
         "M3": {
-          "inherit": true
+          "copy": true
         }
       }
     }
@@ -973,12 +937,10 @@
       },
       "CosmicBeat": {
         "M6": {
-          "tab": { "offset": [-370, 50], "scale": 0.75 },
-          "select": { "offset": [-320, 140], "scale": 0.8, "rotation": -15 },
-          "round": { "offset": [-380, 80], "scale": 0.8 }
+          "copy": true
         },
         "M3": {
-          "inherit": true
+          "copy": true
         }
       }
     }
@@ -1086,12 +1048,10 @@
       },
       "SolemnlyImpeccable": {
         "M6": {
-          "tab": { "offset": [200, 405], "scale": 0.9, "rotation": 40 },
-          "select": { "offset": [260, 380], "scale": 1, "rotation": 40 },
-          "round": { "offset": [200, 410], "scale": 0.9, "rotation": 40 }
+          "copy": true
         },
         "M3": {
-          "inherit": true
+          "copy": true
         }
       }
     }
@@ -1114,12 +1074,10 @@
       },
       "TouchOfDawnlight": {
         "M6": {
-          "tab": { "offset": [-130, 205], "scale": 0.6, "rotation": -45 },
-          "select": { "offset": [-230, 160], "scale": 0.8, "rotation": -20 },
-          "round": { "offset": [-180, 240], "rotation": -30 }
+          "copy": true
         },
         "M3": {
-          "inherit": true
+          "copy": true
         }
       }
     }
@@ -1142,12 +1100,10 @@
       },
       "MajesticWavechaser": {
         "M6": {
-          "tab": { "offset": [150, 172], "scale": 0.8, "rotation": 10 },
-          "select": { "offset": [220, 112], "scale": 1, "rotation": 10 },
-          "round": { "offset": [134, 172], "scale": 0.8, "rotation": 10 }
+          "copy": true
         },
         "M3": {
-          "inherit": true
+          "copy": true
         }
       }
     }
@@ -1204,12 +1160,10 @@
       },
       "MoonlitPromenade": {
         "M6": {
-          "tab": { "offset": [-380, 0], "scale": 0.8 },
-          "select": { "offset": [-360, -180], "scale": 0.8, "rotation": 20 },
-          "round": { "offset": [-420, 35], "scale": 0.88 }
+          "copy": true
         },
         "M3": {
-          "inherit": true
+          "copy": true
         }
       }
     }
@@ -1233,22 +1187,18 @@
       },
       "AfternoonTeaBreak": {
         "M6": {
-          "tab": { "offset": [-80, 100], "scale": 0.66 },
-          "select": { "offset": [-80, 40] },
-          "round": { "offset": [-120, 110], "scale": 0.66 }
+          "copy": true
         },
         "M3": {
-          "inherit": true
+          "copy": true
         }
       },
       "DelusionsInBusiness": {
         "M6": {
-          "tab": { "offset": [-80, 100], "scale": 0.66 },
-          "select": { "offset": [-80, 40] },
-          "round": { "offset": [-120, 110], "scale": 0.66 }
+          "copy": true
         },
         "M3": {
-          "inherit": true
+          "copy": true
         }
       }
     }
@@ -1288,12 +1238,10 @@
       },
       "ShadeOfLeisure": {
         "M6": {
-          "tab": { "offset": [-150, 230], "scale": 1 },
-          "select": { "offset": [-150, 130], "scale": 1 },
-          "round": { "offset": [-150, 230], "scale": 0.95 }
+          "copy": true
         },
         "M3": {
-          "inherit": true
+          "copy": true
         }
       }
     }
@@ -1316,12 +1264,10 @@
       },
       "IrisOfTheShore": {
         "M6": {
-          "tab": { "offset": [-110, 70] },
-          "select": { "offset": [-120, 20], "scale": 0.85 },
-          "round": { "offset": [-120, 90] }
+          "copy": true
         },
         "M3": {
-          "inherit": true
+          "copy": true
         }
       }
     }
@@ -1378,12 +1324,10 @@
       },
       "TrailsOfInk": {
         "M6": {
-          "tab": { "offset": [10, 100], "scale": 0.5, "rotation": -60 },
-          "select": { "offset": [-80, 90], "rotation": -20 },
-          "round": { "offset": [-110, 105], "scale": 0.6 }
+          "copy": true
         },
         "M3": {
-          "inherit": true
+          "copy": true
         }
       }
     }
@@ -1406,12 +1350,10 @@
       },
       "TanukiInBroadDaylight": {
         "M6": {
-          "tab": { "offset": [50, -50], "scale": 0.6 },
-          "select": { "offset": [80, -64], "scale": 0.78, "rotation": 20 },
-          "round": { "offset": [100, -50] }
+          "copy": true
         },
         "M3": {
-          "inherit": true
+          "copy": true
         }
       }
     }

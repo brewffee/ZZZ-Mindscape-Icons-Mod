@@ -4,6 +4,7 @@ import config
 
 VALID_TYPES = { "tab", "select", "round", "portrait" }
 DEFAULT_SETTINGS = { "offset": [0, 0], "scale": 0.7, "rotation": 0 }
+EXTRA_KEYS = ("extra", "inherit", "copy")
 
 # todo: trying to figure out if the default settings is okay
 #   if an agent for some godforsaken reason is perfectly fine at

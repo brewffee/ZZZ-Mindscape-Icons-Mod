@@ -1,8 +1,8 @@
 MOD_NAME: str = "Mindscape Icons"
-MOD_VERSION: str = "3.4"
+MOD_VERSION: str = "3.4.1"
 
 # To update textures for a single agent, replace None with that agent's name
-CUR_AGENT: str | None = "Robin"
+CUR_AGENT: str | None = None
 
 SOURCE_DIRS: list[str] = ["sources/M6", "sources/M3"]
 EXPORT_DIR: str = "export"
